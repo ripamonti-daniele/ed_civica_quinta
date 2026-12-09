@@ -4,571 +4,1005 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Robot e lavoro</title>
-    <meta name="claude:search"
-        content="Sito informativo in italiano su robot e mondo del lavoro: cosa fa un robot, dove sostituisce o affianca le persone, nuovi mestieri e competenze, diritti dei lavoratori nella Costituzione e nell’Agenda 2030. Pagina unica con sezioni e un piccolo quiz interattivo. Stile editoriale, sobrio, simile a una guida didattica di educazione civica.">
-    <style>
-        :root {
-            --bg: #f6f4ef;
-            --surf: #fff;
-            --ink: #1c2230;
-            --mute: #5b6475;
-            --acc: #d9531e;
-            --acc2: #1f5f8b;
-            --line: #e1ddd3;
-            box-sizing: border-box;
-            padding-top: env(safe-area-inset-top, 0px);
-            padding-bottom: env(safe-area-inset-bottom, 0px)
-        }
-
-        @media(prefers-color-scheme:dark) {
-            :root:not([data-theme="light"]) {
-                --bg: #12161e;
-                --surf: #1b212c;
-                --ink: #eceae4;
-                --mute: #9aa3b3;
-                --acc: #ff7a45;
-                --acc2: #6cb4e4;
-                --line: #2c3443;
-                color-scheme: dark
+    <title>Lavoro e futuro: cosa cambia, cosa nasce, cosa serve</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                        serif: ['Lora', 'Georgia', 'Times New Roman', 'serif'],
+                    },
+                    colors: {
+                        paper: '#f7f5f0',
+                        ink: '#1a202c',
+                        terracotta: {
+                            DEFAULT: '#d9531e',
+                            light: '#ff7a45',
+                            soft: '#fdf0ea'
+                        },
+                        ocean: {
+                            DEFAULT: '#1f5f8b',
+                            light: '#6cb4e4',
+                            soft: '#eef6fb'
+                        },
+                        darkbg: '#11151d',
+                        darksurf: '#19202c',
+                        darkline: '#2a3344'
+                    }
+                }
             }
         }
-
-        :root[data-theme="dark"] {
-            --bg: #12161e;
-            --surf: #1b212c;
-            --ink: #eceae4;
-            --mute: #9aa3b3;
-            --acc: #ff7a45;
-            --acc2: #6cb4e4;
-            --line: #2c3443;
-            color-scheme: dark
-        }
-
+    </script>
+    <style>
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 60px)
+            scroll-padding-top: 76px;
         }
-
-        * {
-            box-sizing: border-box
+        /* Custom scrollbar for horizontal nav on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
         }
-
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--ink);
-            font: 17px/1.6 Georgia, "Times New Roman", serif
-        }
-
-        h1,
-        h2,
-        h3,
-        nav,
-        .tag,
-        button {
-            font-family: "Helvetica Neue", Arial, sans-serif
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0 0 auto;
-            height: env(safe-area-inset-top, 0px);
-            background: var(--bg);
-            z-index: 10
-        }
-
-        nav {
-            position: sticky;
-            top: env(safe-area-inset-top, 0px);
-            z-index: 11;
-            background: var(--bg);
-            border-bottom: 1px solid var(--line);
-            display: flex;
-            gap: 18px;
-            padding: 14px 20px;
-            overflow-x: auto;
-            white-space: nowrap;
-            font-size: 14px
-        }
-
-        nav a {
-            color: var(--mute);
-            text-decoration: none;
-            font-weight: 600
-        }
-
-        nav a:hover {
-            color: var(--acc)
-        }
-
-        nav b {
-            color: var(--ink);
-            margin-right: auto
-        }
-
-        .w {
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 0 20px
-        }
-
-        header {
-            padding: 72px 0 56px
-        }
-
-        .tag {
-            color: var(--acc);
-            font-weight: 700;
-            letter-spacing: .12em;
-            text-transform: uppercase;
-            font-size: 13px
-        }
-
-        h1 {
-            font-size: clamp(40px, 8vw, 76px);
-            line-height: 1.02;
-            margin: 12px 0 20px;
-            letter-spacing: -.03em
-        }
-
-        h1 em {
-            color: var(--acc);
-            font-style: normal
-        }
-
-        .lead {
-            font-size: 20px;
-            color: var(--mute);
-            max-width: 640px
-        }
-
-        section {
-            padding: 56px 0;
-            border-top: 1px solid var(--line)
-        }
-
-        h2 {
-            font-size: clamp(28px, 5vw, 40px);
-            margin: 6px 0 14px;
-            letter-spacing: -.02em
-        }
-
-        h3 {
-            margin: 0 0 6px;
-            font-size: 18px
-        }
-
-        .grid {
-            display: grid;
-            gap: 16px;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            margin-top: 24px
-        }
-
-        .card {
-            background: var(--surf);
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 22px
-        }
-
-        .card p {
-            margin: 0;
-            color: var(--mute);
-            font-size: 16px
-        }
-
-        .card .n {
-            font: 700 13px "Helvetica Neue", Arial, sans-serif;
-            color: var(--acc);
-            margin-bottom: 8px;
-            display: block
-        }
-
-        .flow {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            align-items: center;
-            margin: 22px 0;
-            font-family: "Helvetica Neue", Arial, sans-serif;
-            font-weight: 700
-        }
-
-        .flow span {
-            background: var(--acc);
-            color: #fff;
-            padding: 8px 16px;
-            border-radius: 99px
-        }
-
-        .flow i {
-            color: var(--mute);
-            font-style: normal
-        }
-
-        .two {
-            display: grid;
-            gap: 16px;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            margin-top: 24px
-        }
-
-        .two ul {
-            margin: 10px 0 0;
-            padding-left: 20px;
-            color: var(--mute)
-        }
-
-        .two .card:first-child {
-            border-top: 4px solid var(--acc)
-        }
-
-        .two .card:last-child {
-            border-top: 4px solid var(--acc2)
-        }
-
-        .q {
-            border-left: 4px solid var(--acc);
-            padding: 6px 0 6px 18px;
-            margin: 24px 0 0;
-            font-size: 19px
-        }
-
-        .art {
-            border-top: 4px solid var(--acc2)
-        }
-
-        .art em {
-            display: block;
-            margin-top: 10px;
-            color: var(--ink);
-            font-size: 15px
-        }
-
-        .quiz {
-            margin-top: 24px
-        }
-
-        .quiz button {
-            display: block;
-            width: 100%;
-            text-align: left;
-            margin-top: 8px;
-            padding: 12px 16px;
-            border: 1px solid var(--line);
-            background: var(--surf);
-            color: var(--ink);
-            border-radius: 10px;
-            font-size: 16px;
-            cursor: pointer
-        }
-
-        .quiz button:hover {
-            border-color: var(--acc)
-        }
-
-        .quiz button.ok {
-            background: #2e8b57;
-            color: #fff;
-            border-color: #2e8b57
-        }
-
-        .quiz button.no {
-            background: #b3392b;
-            color: #fff;
-            border-color: #b3392b
-        }
-
-        #fb {
-            margin-top: 14px;
-            color: var(--mute);
-            min-height: 1.6em
-        }
-
-        dl {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 12px 28px;
-            margin: 24px 0 0
-        }
-
-        dt {
-            font: 700 15px "Helvetica Neue", Arial, sans-serif;
-            color: var(--acc)
-        }
-
-        dd {
-            margin: 0 0 6px;
-            color: var(--mute);
-            font-size: 16px
-        }
-
-        footer {
-            padding: 36px 0 48px;
-            border-top: 1px solid var(--line);
-            color: var(--mute);
-            font-size: 14px
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
     </style>
 </head>
 
-<body>
-    <nav><b>Robot e lavoro</b><a href="#cosa">Cos’è un robot</a><a href="#dove">Dove lavorano</a><a href="#perche">Le
-            tre D</a><a href="#cambia">Cosa cambia</a><a href="#futuro">Nuovi lavori</a><a href="#diritti">Diritti</a><a
-            href="#quiz">Quiz</a></nav>
-    <div class="w">
-        <header>
-            <div class="tag">Educazione civica</div>
-            <h1>I robot al lavoro: <em>sostituzione</em> o collaborazione?</h1>
-            <p class="lead">Le macchine entrano in fabbriche, magazzini, campi e uffici. Che cosa cambia per chi lavora,
-                quali mestieri nascono e quali diritti ci proteggono.</p>
-        </header>
+<body class="bg-paper text-ink dark:bg-darkbg dark:text-[#eceae4] font-serif antialiased transition-colors duration-300 selection:bg-terracotta selection:text-white">
 
-        <section id="cosa">
-            <div class="tag">01</div>
-            <h2>Cos’è un robot</h2>
-            <p>Un robot è una macchina programmabile che esegue compiti in modo automatico, al posto dell’uomo o insieme
-                a lui. Non ha per forza forma umana: può essere un braccio meccanico, un carrello o un drone. La parola
-                viene dal ceco <i>robota</i>, «lavoro pesante»: nasce già legata al lavoro.</p>
-            <div class="flow"><span>Percepisce</span><i>→</i><span>Decide</span><i>→</i><span>Agisce</span></div>
-            <p>Una macchina è un robot se fa tutte e tre le cose: i <b>sensori</b> raccolgono dati, un computer li
-                <b>elabora</b>, gli <b>attuatori</b> (motori, pinze, ruote) compiono l’azione. Il tostapane ripete
-                sempre lo stesso gesto e non decide nulla: non è un robot.</p>
-        </section>
+    <!-- Sticky Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-paper/95 dark:bg-darkbg/95 backdrop-blur-md border-b border-[#e2ded4] dark:border-darkline transition-colors duration-300">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="#" class="font-sans font-extrabold text-base sm:text-lg tracking-tight text-ink dark:text-white shrink-0 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-terracotta dark:bg-terracotta-light"></span>
+                <span>Lavoro &amp; Futuro</span>
+            </a>
 
-        <section id="dove">
-            <div class="tag">02</div>
-            <h2>Dove i robot lavorano</h2>
-            <div class="grid">
-                <div class="card">
-                    <h3>Industria</h3>
-                    <p>Bracci robotici saldano, verniciano, assemblano e controllano la qualità. Lavorano per ore con la
-                        stessa precisione. Vantaggio: più sicurezza per gli operai e qualità costante.</p>
-                </div>
-                <div class="card">
-                    <h3>Logistica</h3>
-                    <p>Nei magazzini robot mobili portano scaffali e pacchi agli operatori, sistemi automatici smistano
-                        i colli. Ordini più rapidi e con meno errori.</p>
-                </div>
-                <div class="card">
-                    <h3>Agricoltura</h3>
-                    <p>Trattori autonomi, droni che controllano le colture, robot per la raccolta: si interviene solo
-                        dove serve.</p>
-                </div>
-                <div class="card">
-                    <h3>Servizi</h3>
-                    <p>Robot che servono ai tavoli, accolgono i clienti, puliscono: i robot entrano anche nei lavori a
-                        contatto col pubblico.</p>
-                </div>
+            <div class="flex items-center gap-4 sm:gap-5 overflow-x-auto no-scrollbar font-sans text-xs sm:text-sm font-semibold text-[#5b6475] dark:text-[#9aa3b3] py-2">
+                <a href="#quadro" class="hover:text-terracotta dark:hover:text-terracotta-light whitespace-nowrap transition-colors">Il quadro 2030</a>
+                <a href="#trasformazioni" class="hover:text-terracotta dark:hover:text-terracotta-light whitespace-nowrap transition-colors">Cosa cambia</a>
+                <a href="#nuovi-lavori" class="hover:text-terracotta dark:hover:text-terracotta-light whitespace-nowrap transition-colors">Nuovi mestieri</a>
+                <a href="#competenze" class="hover:text-terracotta dark:hover:text-terracotta-light whitespace-nowrap transition-colors">Competenze</a>
+                <a href="#pratica" class="hover:text-terracotta dark:hover:text-terracotta-light whitespace-nowrap transition-colors">In pratica</a>
+                <a href="#diritti" class="hover:text-terracotta dark:hover:text-terracotta-light whitespace-nowrap transition-colors">Diritti</a>
+                <a href="#quiz-section" class="hover:text-terracotta dark:hover:text-terracotta-light whitespace-nowrap transition-colors">Quiz</a>
             </div>
-            <div class="card" style="margin-top:16px">
-                <h3>Cobot: robot accanto alle persone</h3>
-                <p>I robot collaborativi lavorano senza gabbie di protezione e si fermano se toccano qualcuno. Sono il
-                    simbolo di un lavoro in cui uomo e macchina cooperano.</p>
-            </div>
-        </section>
 
-        <section id="perche">
-            <div class="tag">03</div>
-            <h2>Perché usiamo i robot: le tre «D»</h2>
-            <div class="grid">
-                <div class="card"><span class="n">DULL</span>
-                    <h3>Noioso e ripetitivo</h3>
-                    <p>Avvitare, imballare, controllare migliaia di volte: i robot non si annoiano e non perdono la
-                        concentrazione.</p>
+            <button id="themeToggle" type="button" aria-label="Cambia tema chiaro o scuro"
+                class="shrink-0 font-sans text-xs font-semibold px-3 py-2 rounded-xl border border-[#d8d3c8] dark:border-darkline bg-white dark:bg-darksurf text-ink dark:text-white hover:border-terracotta dark:hover:border-terracotta-light transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
+                <span id="themeIcon" aria-hidden="true">🌙</span>
+                <span id="themeLabel" class="hidden sm:inline">Scuro</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6">
+
+        <!-- Hero Section -->
+        <header class="py-14 sm:py-20">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-terracotta-soft dark:bg-terracotta/15 border border-terracotta/20 text-terracotta dark:text-terracotta-light font-sans font-bold text-xs uppercase tracking-widest mb-6">
+                <span>Educazione civica &amp; Orientamento</span>
+            </div>
+
+            <h1 class="font-sans font-extrabold text-3xl sm:text-5xl lg:text-[56px] leading-[1.08] tracking-tight text-ink dark:text-white max-w-4xl">
+                Quali mestieri <span class="text-terracotta dark:text-terracotta-light">cambiano</span> e quali <span class="text-ocean dark:text-ocean-light">nascono</span>? Quali competenze servono per non restare indietro?
+            </h1>
+
+            <p class="mt-6 text-lg sm:text-xl text-[#525b6c] dark:text-[#a2abb9] max-w-3xl leading-relaxed">
+                Robotica, intelligenza artificiale e transizione ecologica stanno ridisegnando fabbriche, uffici e professioni. Una guida chiara basata sui dati del <em>Future of Jobs Report 2025</em> (World Economic Forum) e sui principi della nostra Costituzione.
+            </p>
+
+            <!-- 3 KPI Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12">
+                <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-terracotta dark:bg-terracotta-light"></div>
+                    <span class="font-sans text-xs font-bold uppercase tracking-wider text-terracotta dark:text-terracotta-light">Saldo al 2030</span>
+                    <div class="font-sans font-extrabold text-3xl sm:text-4xl text-ink dark:text-white mt-2">+78 milioni</div>
+                    <p class="mt-2 text-sm text-[#5b6475] dark:text-[#9aa3b3] leading-relaxed">
+                        Circa <strong>170 milioni</strong> di nuovi posti previsti contro <strong>92 milioni</strong> eliminati a livello globale entro il 2030.
+                    </p>
                 </div>
-                <div class="card"><span class="n">DIRTY</span>
-                    <h3>Sporco e insalubre</h3>
-                    <p>Verniciature, pulizie industriali, polveri e sostanze nocive: il robot protegge la salute di chi
-                        lavora.</p>
+
+                <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-ocean dark:bg-ocean-light"></div>
+                    <span class="font-sans text-xs font-bold uppercase tracking-wider text-ocean dark:text-ocean-light">Competenze in evoluzione</span>
+                    <div class="font-sans font-extrabold text-3xl sm:text-4xl text-ink dark:text-white mt-2">39%</div>
+                    <p class="mt-2 text-sm text-[#5b6475] dark:text-[#9aa3b3] leading-relaxed">
+                        Quasi quattro competenze su dieci tra quelle richieste oggi cambieranno o verranno aggiornate nei prossimi anni.
+                    </p>
                 </div>
-                <div class="card"><span class="n">DANGEROUS</span>
-                    <h3>Pericoloso</h3>
-                    <p>Disinnesco di ordigni, incendi, zone di crollo o radiazioni: la macchina va al posto dell’uomo.
+
+                <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-emerald-600 dark:bg-emerald-400"></div>
+                    <span class="font-sans text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">La regola chiave</span>
+                    <div class="font-sans font-extrabold text-2xl sm:text-3xl text-ink dark:text-white mt-2 leading-tight">Trasformazione, non sparizione</div>
+                    <p class="mt-2 text-sm text-[#5b6475] dark:text-[#9aa3b3] leading-relaxed">
+                        Più che scomparire in blocco, la maggior parte dei lavori si trasforma: cambiano strumenti e mansioni quotidiane.
                     </p>
                 </div>
             </div>
-            <p class="q">Non tutto ciò che si può automatizzare va automatizzato: dobbiamo sempre chiederci a quale
-                prezzo per le persone.</p>
+        </header>
+
+        <!-- Section 01: Il quadro generale e l'automazione -->
+        <section id="quadro" class="py-14 border-t border-[#e2ded4] dark:border-darkline">
+            <div class="font-sans font-bold text-xs uppercase tracking-widest text-terracotta dark:text-terracotta-light">01 — Il contesto</div>
+            <h2 class="font-sans font-extrabold text-2xl sm:text-4xl text-ink dark:text-white mt-2 tracking-tight">
+                Il quadro generale (WEF 2025 → 2030) e il ruolo delle macchine
+            </h2>
+            <p class="mt-4 text-base sm:text-lg text-[#4a5364] dark:text-[#b0b8c5] max-w-3xl leading-relaxed">
+                Le cifre del <strong>Future of Jobs Report 2025</strong> del World Economic Forum mostrano un mercato del lavoro in rapido movimento. L’automazione non riguarda più soltanto i robot fisici in fabbrica, ma anche gli algoritmi di intelligenza artificiale negli uffici.
+            </p>
+
+            <!-- Robotica & Cobot card -->
+            <div class="mt-8 bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-[#ece8df] dark:border-darkline">
+                    <div>
+                        <h3 class="font-sans font-bold text-lg sm:text-xl text-ink dark:text-white">Come funziona un robot: il ciclo dell’automazione</h3>
+                        <p class="mt-1 text-sm sm:text-base text-[#5b6475] dark:text-[#9aa3b3]">
+                            Dal ceco <em>robota</em> («lavoro pesante»): una macchina intelligente esegue tre passaggi grazie a sensori, computer e attuatori.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 font-sans font-bold text-sm shrink-0">
+                        <span class="px-4 py-2 rounded-full bg-terracotta text-white shadow-sm">1. Percepisce</span>
+                        <span class="text-[#5b6475] dark:text-[#9aa3b3]">→</span>
+                        <span class="px-4 py-2 rounded-full bg-ocean text-white shadow-sm">2. Decide</span>
+                        <span class="text-[#5b6475] dark:text-[#9aa3b3]">→</span>
+                        <span class="px-4 py-2 rounded-full bg-emerald-700 text-white shadow-sm">3. Agisce</span>
+                    </div>
+                </div>
+
+                <!-- Le tre D + Cobot -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+                    <div class="p-4 rounded-xl bg-paper dark:bg-darkbg border border-[#e6e2d8] dark:border-darkline">
+                        <span class="font-sans font-extrabold text-xs tracking-wider text-terracotta dark:text-terracotta-light">DULL (NOIOSO)</span>
+                        <h4 class="font-sans font-bold text-base text-ink dark:text-white mt-1">Compiti ripetitivi</h4>
+                        <p class="mt-1 text-sm text-[#5b6475] dark:text-[#9aa3b3]">Avvitare, imballare, inserire dati: le macchine non perdono mai la concentrazione.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-paper dark:bg-darkbg border border-[#e6e2d8] dark:border-darkline">
+                        <span class="font-sans font-extrabold text-xs tracking-wider text-terracotta dark:text-terracotta-light">DIRTY (SPORCO)</span>
+                        <h4 class="font-sans font-bold text-base text-ink dark:text-white mt-1">Ambienti insalubri</h4>
+                        <p class="mt-1 text-sm text-[#5b6475] dark:text-[#9aa3b3]">Verniciature, polveri e sostanze nocive: la tecnologia tutela la salute umana.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-paper dark:bg-darkbg border border-[#e6e2d8] dark:border-darkline">
+                        <span class="font-sans font-extrabold text-xs tracking-wider text-terracotta dark:text-terracotta-light">DANGEROUS (PERICOLOSO)</span>
+                        <h4 class="font-sans font-bold text-base text-ink dark:text-white mt-1">Rischio elevato</h4>
+                        <p class="mt-1 text-sm text-[#5b6475] dark:text-[#9aa3b3]">Incendi, radiazioni, zone di crollo: il robot interviene al posto dell’operatore.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-ocean-soft dark:bg-ocean/15 border border-ocean/25">
+                        <span class="font-sans font-extrabold text-xs tracking-wider text-ocean dark:text-ocean-light">COBOT (COLLABORAZIONE)</span>
+                        <h4 class="font-sans font-bold text-base text-ink dark:text-white mt-1">Lavoro fianco a fianco</h4>
+                        <p class="mt-1 text-sm text-[#495466] dark:text-[#b2bccb]">I robot collaborativi lavorano senza gabbie e si fermano al minimo contatto con l’uomo.</p>
+                    </div>
+                </div>
+            </div>
         </section>
 
-        <section id="cambia">
-            <div class="tag">04</div>
-            <h2>Che cosa cambia nel lavoro</h2>
-            <div class="two">
-                <div class="card">
-                    <h3>Passa alle macchine</h3>
-                    <ul>
-                        <li>Compiti ripetitivi e faticosi</li>
-                        <li>Lavori in ambienti pericolosi</li>
-                        <li>Operazioni di grande precisione</li>
-                        <li>Esempi: catene di montaggio, magazzini, casse automatiche</li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <h3>Resta alle persone</h3>
-                    <ul>
-                        <li>Creatività e idee nuove</li>
-                        <li>Relazione e ascolto: cura, insegnamento, assistenza</li>
-                        <li>Decisioni complesse e responsabilità</li>
-                        <li>Controllo, programmazione e manutenzione delle macchine</li>
-                    </ul>
-                </div>
-            </div>
-            <h3 style="margin-top:36px">Opportunità e rischi</h3>
-            <div class="two">
-                <div class="card">
-                    <h3>Opportunità</h3>
-                    <ul>
-                        <li>Meno infortuni e malattie professionali</li>
-                        <li>Prodotti più precisi e costi più bassi</li>
-                        <li>Più tempo per attività creative e di relazione</li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <h3>Rischi</h3>
-                    <ul>
-                        <li>Divario digitale: chi non ha formazione resta indietro</li>
-                        <li>Perdita di abilità manuali e di giudizio</li>
-                        <li>Robot con telecamere e microfoni raccolgono dati personali</li>
-                        <li>Se un robot sbaglia, chi risponde?</li>
-                    </ul>
+        <!-- Section 02: Mestieri che cambiano (si trasformano) -->
+        <section id="trasformazioni" class="py-14 border-t border-[#e2ded4] dark:border-darkline">
+            <div class="font-sans font-bold text-xs uppercase tracking-widest text-terracotta dark:text-terracotta-light">02 — Evoluzione dei ruoli</div>
+            <h2 class="font-sans font-extrabold text-2xl sm:text-4xl text-ink dark:text-white mt-2 tracking-tight">
+                Mestieri che cambiano (si trasformano)
+            </h2>
+            <p class="mt-3 text-base sm:text-lg text-[#4a5364] dark:text-[#b0b8c5] max-w-3xl">
+                Nella maggior parte delle professioni l’intelligenza artificiale e la robotica non sostituiscono la persona, ma automatizzano le parti ripetitive lasciando all’essere umano progettazione, verifica, empatia e decisione finale.
+            </p>
+
+            <!-- Responsive Table / Cards -->
+            <div class="mt-8 bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-paper dark:bg-darkbg border-b border-[#e2ded4] dark:border-darkline font-sans text-xs font-extrabold uppercase tracking-wider text-[#5b6475] dark:text-[#9aa3b3]">
+                                <th class="py-4 px-5 sm:px-6 w-1/4">Mestiere</th>
+                                <th class="py-4 px-5 sm:px-6 w-1/3">Cosa cambia</th>
+                                <th class="py-4 px-5 sm:px-6">Esempio concreto</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-[#ece8df] dark:divide-darkline text-sm sm:text-base">
+                            <tr class="hover:bg-paper/60 dark:hover:bg-darkbg/50 transition-colors">
+                                <td class="py-4 px-5 sm:px-6 font-sans font-bold text-ink dark:text-white align-top">
+                                    Sviluppatore
+                                </td>
+                                <td class="py-4 px-5 sm:px-6 text-[#3f4859] dark:text-[#cfd5df] align-top">
+                                    L’IA scrive codice di base, tu progetti, verifichi e integri.
+                                </td>
+                                <td class="py-4 px-5 sm:px-6 text-[#5b6475] dark:text-[#9aa3b3] align-top">
+                                    Copilot o Claude Code generano funzioni, lo sviluppatore fa review, architettura e test.
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-paper/60 dark:hover:bg-darkbg/50 transition-colors">
+                                <td class="py-4 px-5 sm:px-6 font-sans font-bold text-ink dark:text-white align-top">
+                                    Commercialista / contabile
+                                </td>
+                                <td class="py-4 px-5 sm:px-6 text-[#3f4859] dark:text-[#cfd5df] align-top">
+                                    Registrazioni automatiche, più spazio alla consulenza strategica.
+                                </td>
+                                <td class="py-4 px-5 sm:px-6 text-[#5b6475] dark:text-[#9aa3b3] align-top">
+                                    Il software legge le fatture, il professionista fa pianificazione fiscale.
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-paper/60 dark:hover:bg-darkbg/50 transition-colors">
+                                <td class="py-4 px-5 sm:px-6 font-sans font-bold text-ink dark:text-white align-top">
+                                    Medico / radiologo
+                                </td>
+                                <td class="py-4 px-5 sm:px-6 text-[#3f4859] dark:text-[#cfd5df] align-top">
+                                    L’IA supporta la diagnosi per immagini e l’analisi clinica.
+                                </td>
+                                <td class="py-4 px-5 sm:px-6 text-[#5b6475] dark:text-[#9aa3b3] align-top">
+                                    L’algoritmo segnala anomalie in una TAC, il medico valuta e decide la terapia.
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-paper/60 dark:hover:bg-darkbg/50 transition-colors">
+                                <td class="py-4 px-5 sm:px-6 font-sans font-bold text-ink dark:text-white align-top">
+                                    Insegnante
+                                </td>
+                                <td class="py-4 px-5 sm:px-6 text-[#3f4859] dark:text-[#cfd5df] align-top">
+                                    Tutor IA e materiali didattici personalizzati.
+                                </td>
+                                <td class="py-4 px-5 sm:px-6 text-[#5b6475] dark:text-[#9aa3b3] align-top">
+                                    Il docente ha più tempo per seguire le difficoltà individuali e la relazione educativa.
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-paper/60 dark:hover:bg-darkbg/50 transition-colors">
+                                <td class="py-4 px-5 sm:px-6 font-sans font-bold text-ink dark:text-white align-top">
+                                    Giornalista / grafico / copywriter
+                                </td>
+                                <td class="py-4 px-5 sm:px-6 text-[#3f4859] dark:text-[#cfd5df] align-top">
+                                    Bozze di testo e immagini generate rapidamente.
+                                </td>
+                                <td class="py-4 px-5 sm:px-6 text-[#5b6475] dark:text-[#9aa3b3] align-top">
+                                    Resta centrale il valore di verifica delle fonti, stile, idea originale e responsabilità.
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-paper/60 dark:hover:bg-darkbg/50 transition-colors">
+                                <td class="py-4 px-5 sm:px-6 font-sans font-bold text-ink dark:text-white align-top">
+                                    Operaio / tecnico industriale
+                                </td>
+                                <td class="py-4 px-5 sm:px-6 text-[#3f4859] dark:text-[#cfd5df] align-top">
+                                    Robot collaborativi e manutenzione predittiva.
+                                </td>
+                                <td class="py-4 px-5 sm:px-6 text-[#5b6475] dark:text-[#9aa3b3] align-top">
+                                    Passa dall’assemblaggio manuale al controllo, supervisione e programmazione delle macchine.
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-paper/60 dark:hover:bg-darkbg/50 transition-colors">
+                                <td class="py-4 px-5 sm:px-6 font-sans font-bold text-ink dark:text-white align-top">
+                                    Avvocato
+                                </td>
+                                <td class="py-4 px-5 sm:px-6 text-[#3f4859] dark:text-[#cfd5df] align-top">
+                                    Ricerca giuridica e analisi dei contratti automatizzate.
+                                </td>
+                                <td class="py-4 px-5 sm:px-6 text-[#5b6475] dark:text-[#9aa3b3] align-top">
+                                    Il software trova precedenti in pochi minuti, l’avvocato costruisce la strategia difensiva.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </section>
 
-        <section id="futuro">
-            <div class="tag">05</div>
-            <h2>Mestieri che cambiano e nuovi lavori</h2>
-            <p>Nel passato ogni grande innovazione ha fatto sparire alcuni mestieri e ne ha creati altri. Oggi il
-                cambiamento è molto più rapido e tocca anche i lavori intellettuali.</p>
-            <div class="grid">
-                <div class="card">
-                    <h3>Mestieri che cambiano</h3>
-                    <p>Gli operai controllano le macchine invece di lavorare a mano; i magazzinieri lavorano con i robot
-                        di trasporto; gli agricoltori usano droni e sensori.</p>
+        <!-- Section 03: Mestieri in declino vs Mestieri in crescita o nuovi -->
+        <section id="nuovi-lavori" class="py-14 border-t border-[#e2ded4] dark:border-darkline">
+            <div class="font-sans font-bold text-xs uppercase tracking-widest text-terracotta dark:text-terracotta-light">03 — Domanda e offerta</div>
+            <h2 class="font-sans font-extrabold text-2xl sm:text-4xl text-ink dark:text-white mt-2 tracking-tight">
+                Mestieri in declino vs Mestieri in crescita o nuovi
+            </h2>
+            <p class="mt-3 text-base sm:text-lg text-[#4a5364] dark:text-[#b0b8c5] max-w-3xl">
+                Mentre calano le mansioni ripetitive e basate su regole fisse, si aprono grandi opportunità in cinque macro-settori trainati da digitale, transizione ecologica e demografia.
+            </p>
+
+            <!-- Box Mestieri in declino -->
+            <div class="mt-8 bg-[#fdf6f4] dark:bg-[#23191a] border border-terracotta/30 rounded-2xl p-6 sm:p-7">
+                <div class="flex items-center gap-2.5">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-terracotta/15 text-terracotta dark:text-terracotta-light font-sans font-bold text-sm">↓</span>
+                    <h3 class="font-sans font-bold text-lg sm:text-xl text-ink dark:text-white">
+                        Mestieri in declino (ripetitivi e basati su regole fisse)
+                    </h3>
                 </div>
-                <div class="card">
-                    <h3>Nuovi lavori</h3>
-                    <p>Progettisti e programmatori di robot, tecnici di installazione e manutenzione, esperti di dati e
-                        di sicurezza informatica.</p>
-                </div>
-                <div class="card">
-                    <h3>Competenze utili</h3>
-                    <p>Competenze digitali di base, formazione continua, pensiero critico, lavoro di squadra, creatività
-                        e relazione umana.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-5 font-sans text-sm">
+                    <div class="flex items-start gap-2.5 bg-white/80 dark:bg-darksurf/80 p-3.5 rounded-xl border border-[#ebd8d2] dark:border-darkline">
+                        <span class="text-terracotta font-bold">•</span>
+                        <span class="text-[#384152] dark:text-[#d1d6e0]">Addetti all’inserimento dati e segreteria di base</span>
+                    </div>
+                    <div class="flex items-start gap-2.5 bg-white/80 dark:bg-darksurf/80 p-3.5 rounded-xl border border-[#ebd8d2] dark:border-darkline">
+                        <span class="text-terracotta font-bold">•</span>
+                        <span class="text-[#384152] dark:text-[#d1d6e0]">Cassieri e bigliettai (casse automatiche, self-checkout)</span>
+                    </div>
+                    <div class="flex items-start gap-2.5 bg-white/80 dark:bg-darksurf/80 p-3.5 rounded-xl border border-[#ebd8d2] dark:border-darkline">
+                        <span class="text-terracotta font-bold">•</span>
+                        <span class="text-[#384152] dark:text-[#d1d6e0]">Sportellisti di banca e posta (home banking, app)</span>
+                    </div>
+                    <div class="flex items-start gap-2.5 bg-white/80 dark:bg-darksurf/80 p-3.5 rounded-xl border border-[#ebd8d2] dark:border-darkline">
+                        <span class="text-terracotta font-bold">•</span>
+                        <span class="text-[#384152] dark:text-[#d1d6e0]">Impiegati amministrativi di routine</span>
+                    </div>
+                    <div class="flex items-start gap-2.5 bg-white/80 dark:bg-darksurf/80 p-3.5 rounded-xl border border-[#ebd8d2] dark:border-darkline">
+                        <span class="text-terracotta font-bold">•</span>
+                        <span class="text-[#384152] dark:text-[#d1d6e0]">Operatori di call center di primo livello (chatbot e assistenti vocali)</span>
+                    </div>
+                    <div class="flex items-start gap-2.5 bg-white/80 dark:bg-darksurf/80 p-3.5 rounded-xl border border-[#ebd8d2] dark:border-darkline">
+                        <span class="text-terracotta font-bold">•</span>
+                        <span class="text-[#384152] dark:text-[#d1d6e0]">Addetti alla stampa e gestione di documenti cartacei</span>
+                    </div>
                 </div>
             </div>
-            <div class="two">
-                <div class="card">
-                    <h3>Chi teme la sostituzione</h3>
-                    <ul>
-                        <li>Le macchine fanno sempre più compiti</li>
-                        <li>Non tutti hanno tempo e mezzi per riqualificarsi</li>
-                        <li>I vantaggi rischiano di andare a poche aziende</li>
-                    </ul>
+
+            <!-- Interactive Filter Tabs for Growing / New Careers -->
+            <div class="mt-10">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                    <h3 class="font-sans font-bold text-xl text-ink dark:text-white flex items-center gap-2">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-ocean/15 text-ocean dark:text-ocean-light font-bold text-sm">↑</span>
+                        <span>Mestieri in crescita o nuovi (esplora per ambito)</span>
+                    </h3>
                 </div>
-                <div class="card">
-                    <h3>Chi vede la collaborazione</h3>
-                    <ul>
-                        <li>Il robot toglie la fatica, la persona porta giudizio e creatività</li>
-                        <li>Nascono nuovi mestieri e nuovi settori</li>
-                        <li>Con la formazione giusta i lavoratori crescono</li>
-                    </ul>
+
+                <!-- Filter Buttons -->
+                <div id="sectorFilters" class="flex flex-wrap gap-2 font-sans text-xs sm:text-sm font-semibold" role="tablist" aria-label="Filtra ambiti lavorativi">
+                    <button type="button" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl bg-ocean text-white shadow-sm transition-all cursor-pointer">
+                        Tutti gli ambiti (5)
+                    </button>
+                    <button type="button" data-filter="tech" class="filter-btn px-4 py-2.5 rounded-xl bg-white dark:bg-darksurf text-ink dark:text-[#d1d6e0] border border-[#e2ded4] dark:border-darkline hover:border-ocean transition-all cursor-pointer">
+                        💻 Tecnologia e dati
+                    </button>
+                    <button type="button" data-filter="green" class="filter-btn px-4 py-2.5 rounded-xl bg-white dark:bg-darksurf text-ink dark:text-[#d1d6e0] border border-[#e2ded4] dark:border-darkline hover:border-ocean transition-all cursor-pointer">
+                        🌱 Transizione verde
+                    </button>
+                    <button type="button" data-filter="health" class="filter-btn px-4 py-2.5 rounded-xl bg-white dark:bg-darksurf text-ink dark:text-[#d1d6e0] border border-[#e2ded4] dark:border-darkline hover:border-ocean transition-all cursor-pointer">
+                        🩺 Sanità e cura
+                    </button>
+                    <button type="button" data-filter="trades" class="filter-btn px-4 py-2.5 rounded-xl bg-white dark:bg-darksurf text-ink dark:text-[#d1d6e0] border border-[#e2ded4] dark:border-darkline hover:border-ocean transition-all cursor-pointer">
+                        🔧 Tecnici e manuali
+                    </button>
+                    <button type="button" data-filter="emerging" class="filter-btn px-4 py-2.5 rounded-xl bg-white dark:bg-darksurf text-ink dark:text-[#d1d6e0] border border-[#e2ded4] dark:border-darkline hover:border-ocean transition-all cursor-pointer">
+                        ✨ Professioni emergenti
+                    </button>
+                </div>
+
+                <!-- Sector Cards Grid -->
+                <div id="sectorGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+                    <!-- 1. Tecnologia e dati -->
+                    <article data-sector="tech" class="sector-card bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm border-t-4 border-t-ocean dark:border-t-ocean-light">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-sans text-xs font-extrabold uppercase tracking-wider text-ocean dark:text-ocean-light">Ambito 01</span>
+                            <span class="text-xl" aria-hidden="true">💻</span>
+                        </div>
+                        <h4 class="font-sans font-bold text-lg text-ink dark:text-white mt-1">Tecnologia e dati</h4>
+                        <ul class="mt-4 space-y-2.5 text-sm sm:text-base text-[#495365] dark:text-[#bcc4d1] list-disc pl-5">
+                            <li>Specialista in IA e machine learning, ingegnere dei prompt/LLM, AI product manager</li>
+                            <li>Data scientist, data engineer, analista dei big data</li>
+                            <li><strong>Esperto di cybersecurity</strong> (tra le figure più richieste in assoluto)</li>
+                            <li>Cloud engineer, DevOps, specialista IoT</li>
+                            <li>Sviluppatore software (mobile, web e sistemi embedded)</li>
+                            <li>UX/UI designer e specialista di robotica e veicoli autonomi</li>
+                        </ul>
+                    </article>
+
+                    <!-- 2. Transizione verde ed energia -->
+                    <article data-sector="green" class="sector-card bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm border-t-4 border-t-emerald-600 dark:border-t-emerald-400">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-sans text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Ambito 02</span>
+                            <span class="text-xl" aria-hidden="true">🌱</span>
+                        </div>
+                        <h4 class="font-sans font-bold text-lg text-ink dark:text-white mt-1">Transizione verde ed energia</h4>
+                        <ul class="mt-4 space-y-2.5 text-sm sm:text-base text-[#495365] dark:text-[#bcc4d1] list-disc pl-5">
+                            <li>Ingegnere delle energie rinnovabili, installatore di pannelli solari e pompe di calore</li>
+                            <li>Tecnico per l’efficienza energetica degli edifici e delle imprese</li>
+                            <li>Esperto di mobilità elettrica (infrastrutture di ricarica, colonnine, batterie)</li>
+                            <li>Esperto di sostenibilità ambientale e rendicontazione ESG</li>
+                        </ul>
+                    </article>
+
+                    <!-- 3. Sanità e cura -->
+                    <article data-sector="health" class="sector-card bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm border-t-4 border-t-rose-600 dark:border-t-rose-400">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-sans text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-400">Ambito 03</span>
+                            <span class="text-xl" aria-hidden="true">🩺</span>
+                        </div>
+                        <h4 class="font-sans font-bold text-lg text-ink dark:text-white mt-1">Sanità e cura (invecchiamento demografico)</h4>
+                        <ul class="mt-4 space-y-2.5 text-sm sm:text-base text-[#495365] dark:text-[#bcc4d1] list-disc pl-5">
+                            <li>Infermieri, operatori socio-sanitari (OSS) e assistenti domiciliari</li>
+                            <li>Fisioterapisti e professionisti della riabilitazione</li>
+                            <li>Tecnici di telemedicina e assistenza sanitaria digitale</li>
+                            <li>Bioinformatici per la ricerca medica e genomica</li>
+                        </ul>
+                    </article>
+
+                    <!-- 4. Lavori manuali e tecnici qualificati -->
+                    <article data-sector="trades" class="sector-card bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm border-t-4 border-t-amber-600 dark:border-t-amber-400">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-sans text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400">Ambito 04</span>
+                            <span class="text-xl" aria-hidden="true">🔧</span>
+                        </div>
+                        <h4 class="font-sans font-bold text-lg text-ink dark:text-white mt-1">Lavori manuali e tecnici qualificati</h4>
+                        <ul class="mt-4 space-y-2.5 text-sm sm:text-base text-[#495365] dark:text-[#bcc4d1] list-disc pl-5">
+                            <li>Elettricisti, idraulici, tecnici HVAC (riscaldamento e climatizzazione), saldatori e manutentori</li>
+                            <li>Mansioni ad alta adattabilità fisica, molto difficili da automatizzare</li>
+                        </ul>
+                        <div class="mt-4 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 font-sans text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+                            <strong>Nota sull’Italia:</strong> c’è una forte carenza di personale qualificato e molte aziende faticano a trovare queste figure.
+                        </div>
+                    </article>
+
+                    <!-- 5. Professioni nuove o emergenti -->
+                    <article data-sector="emerging" class="sector-card md:col-span-2 bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm border-t-4 border-t-purple-600 dark:border-t-purple-400">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-sans text-xs font-extrabold uppercase tracking-wider text-purple-700 dark:text-purple-400">Ambito 05</span>
+                            <span class="text-xl" aria-hidden="true">✨</span>
+                        </div>
+                        <h4 class="font-sans font-bold text-lg text-ink dark:text-white mt-1">Professioni nuove o emergenti</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 text-sm sm:text-base text-[#495365] dark:text-[#bcc4d1]">
+                            <div class="p-3.5 rounded-xl bg-paper dark:bg-darkbg border border-[#e6e2d8] dark:border-darkline">
+                                <strong class="font-sans text-ink dark:text-white block">Etica e Compliance IA</strong>
+                                Auditor e responsabile di etica dell’IA, esperto di normativa (AI Act europeo, GDPR).
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-paper dark:bg-darkbg border border-[#e6e2d8] dark:border-darkline">
+                                <strong class="font-sans text-ink dark:text-white block">Addestramento modelli</strong>
+                                Trainer e annotatore di modelli IA per migliorare qualità e sicurezza delle risposte.
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-paper dark:bg-darkbg border border-[#e6e2d8] dark:border-darkline">
+                                <strong class="font-sans text-ink dark:text-white block">Digitale e Community</strong>
+                                Content creator e community manager professionisti per aziende ed enti.
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-paper dark:bg-darkbg border border-[#e6e2d8] dark:border-darkline">
+                                <strong class="font-sans text-ink dark:text-white block">Ambienti immersivi</strong>
+                                Esperto di realtà aumentata (AR) e virtuale (VR) per formazione, design e industria.
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
-            <p class="q">Domanda chiave: come accompagnare chi lavora nel cambiamento?</p>
         </section>
 
-        <section id="diritti">
-            <div class="tag">06</div>
-            <h2>Diritti e regole del lavoro</h2>
-            <h3>Nella Costituzione italiana</h3>
-            <div class="grid">
-                <div class="card art">
-                    <h3>Art. 4</h3>
-                    <p>La Repubblica riconosce a tutti i cittadini il diritto al lavoro e promuove le condizioni che lo
-                        rendono effettivo.</p><em>Come garantire il lavoro quando le macchine fanno sempre di più?</em>
+        <!-- Section 04: Competenze per non restare indietro -->
+        <section id="competenze" class="py-14 border-t border-[#e2ded4] dark:border-darkline">
+            <div class="font-sans font-bold text-xs uppercase tracking-widest text-terracotta dark:text-terracotta-light">04 — Il bagaglio personale</div>
+            <h2 class="font-sans font-extrabold text-2xl sm:text-4xl text-ink dark:text-white mt-2 tracking-tight">
+                Competenze per non restare indietro
+            </h2>
+            <p class="mt-3 text-base sm:text-lg text-[#4a5364] dark:text-[#b0b8c5] max-w-3xl">
+                Per affrontare un mercato in continuo aggiornamento serve un doppio binario: solide basi tecnologiche unite alle qualità umane che le macchine non possono replicare.
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+                <!-- Colonna 1: 5 Competenze tecniche -->
+                <div>
+                    <div class="flex items-center gap-3 mb-5">
+                        <span class="px-3 py-1 rounded-lg bg-ocean text-white font-sans font-bold text-xs uppercase tracking-wider">Hard Skills</span>
+                        <h3 class="font-sans font-bold text-xl text-ink dark:text-white">5 Competenze tecniche</h3>
+                    </div>
+
+                    <div class="space-y-3.5">
+                        <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-xl p-4 sm:p-5 shadow-sm flex gap-4">
+                            <span class="shrink-0 w-8 h-8 rounded-full bg-ocean-soft dark:bg-ocean/20 text-ocean dark:text-ocean-light font-sans font-extrabold text-sm flex items-center justify-center">1</span>
+                            <div>
+                                <h4 class="font-sans font-bold text-base text-ink dark:text-white">Alfabetizzazione digitale e sull’IA</h4>
+                                <p class="mt-1 text-sm text-[#5b6475] dark:text-[#9aa3b3]">Saper usare gli strumenti di IA generativa, scrivere prompt efficaci e soprattutto valutarne errori, allucinazioni e limiti.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-xl p-4 sm:p-5 shadow-sm flex gap-4">
+                            <span class="shrink-0 w-8 h-8 rounded-full bg-ocean-soft dark:bg-ocean/20 text-ocean dark:text-ocean-light font-sans font-extrabold text-sm flex items-center justify-center">2</span>
+                            <div>
+                                <h4 class="font-sans font-bold text-base text-ink dark:text-white">Gestione e analisi dei dati</h4>
+                                <p class="mt-1 text-sm text-[#5b6475] dark:text-[#9aa3b3]">Leggere, pulire e interpretare i dati attraverso SQL, Python, basi di statistica e visualizzazione grafica.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-xl p-4 sm:p-5 shadow-sm flex gap-4">
+                            <span class="shrink-0 w-8 h-8 rounded-full bg-ocean-soft dark:bg-ocean/20 text-ocean dark:text-ocean-light font-sans font-extrabold text-sm flex items-center justify-center">3</span>
+                            <div>
+                                <h4 class="font-sans font-bold text-base text-ink dark:text-white">Programmazione e logica</h4>
+                                <p class="mt-1 text-sm text-[#5b6475] dark:text-[#9aa3b3]">Anche chi non farà lo sviluppatore di professione ne trae vantaggio per automatizzare compiti e capire come funzionano i sistemi.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-xl p-4 sm:p-5 shadow-sm flex gap-4">
+                            <span class="shrink-0 w-8 h-8 rounded-full bg-ocean-soft dark:bg-ocean/20 text-ocean dark:text-ocean-light font-sans font-extrabold text-sm flex items-center justify-center">4</span>
+                            <div>
+                                <h4 class="font-sans font-bold text-base text-ink dark:text-white">Reti e cybersecurity</h4>
+                                <p class="mt-1 text-sm text-[#5b6475] dark:text-[#9aa3b3]">Comprendere l’infrastruttura digitale su cui viaggiano le informazioni e sapere come proteggere dati e dispositivi.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-xl p-4 sm:p-5 shadow-sm flex gap-4">
+                            <span class="shrink-0 w-8 h-8 rounded-full bg-ocean-soft dark:bg-ocean/20 text-ocean dark:text-ocean-light font-sans font-extrabold text-sm flex items-center justify-center">5</span>
+                            <div>
+                                <h4 class="font-sans font-bold text-base text-ink dark:text-white">Competenza di dominio</h4>
+                                <p class="mt-1 text-sm text-[#5b6475] dark:text-[#9aa3b3]">Unire l’informatica a un settore specifico (sanità, finanza, agricoltura, industria) vale molto più della sola tecnica pura.</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="card art">
-                    <h3>Art. 35</h3>
-                    <p>La Repubblica tutela il lavoro in tutte le sue forme e cura la formazione e l’elevazione
-                        professionale dei lavoratori.</p><em>Chi organizza la formazione per i nuovi mestieri?</em>
-                </div>
-                <div class="card art">
-                    <h3>Art. 41</h3>
-                    <p>L’iniziativa economica è libera, ma non può svolgersi in contrasto con l’utilità sociale o
-                        danneggiando sicurezza, libertà e dignità umana.</p><em>Un’azienda può sostituire tutti i
-                        lavoratori con i robot?</em>
+
+                <!-- Colonna 2: 7 Competenze trasversali -->
+                <div>
+                    <div class="flex items-center gap-3 mb-5">
+                        <span class="px-3 py-1 rounded-lg bg-terracotta text-white font-sans font-bold text-xs uppercase tracking-wider">Soft Skills</span>
+                        <h3 class="font-sans font-bold text-xl text-ink dark:text-white">7 Competenze trasversali</h3>
+                    </div>
+                    <p class="font-sans text-xs text-[#5b6475] dark:text-[#9aa3b3] -mt-3 mb-4">Le qualità umane più resistenti all’automazione:</p>
+
+                    <div class="space-y-3">
+                        <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-xl p-4 shadow-sm flex gap-3.5">
+                            <span class="shrink-0 w-7 h-7 rounded-full bg-terracotta-soft dark:bg-terracotta/20 text-terracotta dark:text-terracotta-light font-sans font-extrabold text-xs flex items-center justify-center">1</span>
+                            <div>
+                                <h4 class="font-sans font-bold text-sm sm:text-base text-ink dark:text-white">Pensiero analitico e critico</h4>
+                                <p class="text-xs sm:text-sm text-[#5b6475] dark:text-[#9aa3b3]">Verificare ciò che l’IA produce, riconoscere errori, fonti deboli e pregiudizi (bias).</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-xl p-4 shadow-sm flex gap-3.5">
+                            <span class="shrink-0 w-7 h-7 rounded-full bg-terracotta-soft dark:bg-terracotta/20 text-terracotta dark:text-terracotta-light font-sans font-extrabold text-xs flex items-center justify-center">2</span>
+                            <div>
+                                <h4 class="font-sans font-bold text-sm sm:text-base text-ink dark:text-white">Creatività e problem solving</h4>
+                                <p class="text-xs sm:text-sm text-[#5b6475] dark:text-[#9aa3b3]">Affrontare problemi nuovi e non standard per cui non esiste ancora una procedura fissa.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-xl p-4 shadow-sm flex gap-3.5">
+                            <span class="shrink-0 w-7 h-7 rounded-full bg-terracotta-soft dark:bg-terracotta/20 text-terracotta dark:text-terracotta-light font-sans font-extrabold text-xs flex items-center justify-center">3</span>
+                            <div>
+                                <h4 class="font-sans font-bold text-sm sm:text-base text-ink dark:text-white">Adattabilità e resilienza</h4>
+                                <p class="text-xs sm:text-sm text-[#5b6475] dark:text-[#9aa3b3]">Accettare con flessibilità di dover aggiornare strumenti e ruolo più volte nell’arco della vita lavorativa.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-xl p-4 shadow-sm flex gap-3.5">
+                            <span class="shrink-0 w-7 h-7 rounded-full bg-terracotta-soft dark:bg-terracotta/20 text-terracotta dark:text-terracotta-light font-sans font-extrabold text-xs flex items-center justify-center">4</span>
+                            <div>
+                                <h4 class="font-sans font-bold text-sm sm:text-base text-ink dark:text-white">Comunicazione e collaborazione</h4>
+                                <p class="text-xs sm:text-sm text-[#5b6475] dark:text-[#9aa3b3]">Saper spiegare concetti complessi, negoziare, lavorare in team e dialogare con i clienti.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-xl p-4 shadow-sm flex gap-3.5">
+                            <span class="shrink-0 w-7 h-7 rounded-full bg-terracotta-soft dark:bg-terracotta/20 text-terracotta dark:text-terracotta-light font-sans font-extrabold text-xs flex items-center justify-center">5</span>
+                            <div>
+                                <h4 class="font-sans font-bold text-sm sm:text-base text-ink dark:text-white">Intelligenza emotiva e leadership</h4>
+                                <p class="text-xs sm:text-sm text-[#5b6475] dark:text-[#9aa3b3]">Empatia, ascolto attivo, gestione costruttiva dei conflitti e capacità di motivare le persone.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-xl p-4 shadow-sm flex gap-3.5 ring-1 ring-terracotta/30">
+                            <span class="shrink-0 w-7 h-7 rounded-full bg-terracotta text-white font-sans font-extrabold text-xs flex items-center justify-center">6</span>
+                            <div>
+                                <h4 class="font-sans font-bold text-sm sm:text-base text-ink dark:text-white">Curiosità e apprendimento continuo</h4>
+                                <p class="text-xs sm:text-sm text-[#5b6475] dark:text-[#9aa3b3]"><strong>La competenza più importante</strong>, perché le singole nozioni tecniche tendono a scadere rapidamente.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-xl p-4 shadow-sm flex gap-3.5">
+                            <span class="shrink-0 w-7 h-7 rounded-full bg-terracotta-soft dark:bg-terracotta/20 text-terracotta dark:text-terracotta-light font-sans font-extrabold text-xs flex items-center justify-center">7</span>
+                            <div>
+                                <h4 class="font-sans font-bold text-sm sm:text-base text-ink dark:text-white">Lingua inglese</h4>
+                                <p class="text-xs sm:text-sm text-[#5b6475] dark:text-[#9aa3b3]">Ormai requisito minimo indispensabile per accedere a documentazione, corsi e settori tecnologici.</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <h3 style="margin-top:36px">Nell’Agenda 2030 dell’ONU</h3>
-            <div class="grid">
-                <div class="card"><span class="n">OBIETTIVO 8</span>
-                    <h3>Lavoro dignitoso e crescita economica</h3>
-                    <p>Una crescita che crei occupazione di qualità per tutti, senza sfruttamento.</p>
-                </div>
-                <div class="card"><span class="n">OBIETTIVO 9</span>
-                    <h3>Imprese, innovazione, infrastrutture</h3>
-                    <p>Innovazione tecnologica e industria moderna, responsabile e sostenibile.</p>
-                </div>
-                <div class="card"><span class="n">OBIETTIVO 10</span>
-                    <h3>Ridurre le disuguaglianze</h3>
-                    <p>I benefici delle nuove tecnologie devono arrivare a tutti, dentro e tra i Paesi.</p>
-                </div>
-            </div>
-            <p class="q">Un caso da discutere: un’azienda installa robot e riduce i dipendenti da 100 a 60. Le consegne
-                sono più veloci e i prezzi calano. È giusto? Che cosa dovrebbe fare per chi perde il posto?</p>
         </section>
 
-        <section id="quiz">
-            <div class="tag">07</div>
-            <h2>Mettiti alla prova</h2>
-            <div class="quiz" id="quiz"></div>
-            <div id="fb"></div>
-            <dl>
-                <div>
-                    <dt>Robot</dt>
-                    <dd>Macchina programmabile che percepisce, decide e agisce.</dd>
+        <!-- Section 05: Come muoversi in pratica -->
+        <section id="pratica" class="py-14 border-t border-[#e2ded4] dark:border-darkline">
+            <div class="font-sans font-bold text-xs uppercase tracking-widest text-terracotta dark:text-terracotta-light">05 — Azioni concrete</div>
+            <h2 class="font-sans font-extrabold text-2xl sm:text-4xl text-ink dark:text-white mt-2 tracking-tight">
+                Come muoversi in pratica
+            </h2>
+            <p class="mt-3 text-base sm:text-lg text-[#4a5364] dark:text-[#b0b8c5] max-w-3xl">
+                Sei passi concreti per studenti e giovani lavoratori per trasformare il cambiamento tecnologico in un’opportunità di crescita.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
+                <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm">
+                    <span class="font-sans font-extrabold text-xs text-ocean dark:text-ocean-light uppercase tracking-wider">Passo 01</span>
+                    <h3 class="font-sans font-bold text-lg text-ink dark:text-white mt-1">Impara a imparare</h3>
+                    <p class="mt-2 text-sm text-[#5b6475] dark:text-[#9aa3b3] leading-relaxed">
+                        Affianca allo studio scolastico corsi brevi mirati, certificazioni riconosciute, progetti personali e repository pubblici su <strong>GitHub</strong>.
+                    </p>
                 </div>
-                <div>
-                    <dt>Automazione</dt>
-                    <dd>Uso di macchine per svolgere compiti con poco intervento umano.</dd>
+
+                <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm">
+                    <span class="font-sans font-extrabold text-xs text-ocean dark:text-ocean-light uppercase tracking-wider">Passo 02</span>
+                    <h3 class="font-sans font-bold text-lg text-ink dark:text-white mt-1">Costruisci un portfolio</h3>
+                    <p class="mt-2 text-sm text-[#5b6475] dark:text-[#9aa3b3] leading-relaxed">
+                        Documenta e mostra ciò che sai fare con esempi reali: nel mondo del lavoro digitale la dimostrazione pratica conta spesso più del solo titolo.
+                    </p>
                 </div>
-                <div>
-                    <dt>Cobot</dt>
-                    <dd>Robot collaborativo, progettato per lavorare in sicurezza vicino alle persone.</dd>
+
+                <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm">
+                    <span class="font-sans font-extrabold text-xs text-terracotta dark:text-terracotta-light uppercase tracking-wider">Passo 03</span>
+                    <h3 class="font-sans font-bold text-lg text-ink dark:text-white mt-1">Usa l’IA come strumento</h3>
+                    <p class="mt-2 text-sm text-[#5b6475] dark:text-[#9aa3b3] leading-relaxed">
+                        Chi sa lavorare bene con l’IA sostituisce chi la ignora, molto più dell’IA stessa. Impara a usarla per accelerare, senza delegarle il pensiero.
+                    </p>
                 </div>
-                <div>
-                    <dt>Divario digitale</dt>
-                    <dd>Differenza tra chi ha accesso alle tecnologie e chi no.</dd>
+
+                <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm">
+                    <span class="font-sans font-extrabold text-xs text-ocean dark:text-ocean-light uppercase tracking-wider">Passo 04</span>
+                    <h3 class="font-sans font-bold text-lg text-ink dark:text-white mt-1">Combina competenze</h3>
+                    <p class="mt-2 text-sm text-[#5b6475] dark:text-[#9aa3b3] leading-relaxed">
+                        I profili ibridi sono i più ricercati: unisci tecnica e comunicazione, oppure competenze digitali e conoscenza di un settore specifico.
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm">
+                    <span class="font-sans font-extrabold text-xs text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">Passo 05</span>
+                    <h3 class="font-sans font-bold text-lg text-ink dark:text-white mt-1">Non scartare i mestieri tecnici</h3>
+                    <p class="mt-2 text-sm text-[#5b6475] dark:text-[#9aa3b3] leading-relaxed">
+                        Le professioni tecniche e manuali qualificate offrono stipendi in crescita, alta stabilità e pochissima concorrenza rispetto ad altri settori.
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm">
+                    <span class="font-sans font-extrabold text-xs text-ocean dark:text-ocean-light uppercase tracking-wider">Passo 06</span>
+                    <h3 class="font-sans font-bold text-lg text-ink dark:text-white mt-1">Fai esperienza sul campo</h3>
+                    <p class="mt-2 text-sm text-[#5b6475] dark:text-[#9aa3b3] leading-relaxed">
+                        Sfrutta stage, percorsi PCTO, alternanza e progetti reali per capire come funzionano davvero le organizzazioni e creare contatti.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 06: Diritti, regole e tutela del lavoro -->
+        <section id="diritti" class="py-14 border-t border-[#e2ded4] dark:border-darkline">
+            <div class="font-sans font-bold text-xs uppercase tracking-widest text-terracotta dark:text-terracotta-light">06 — Educazione civica</div>
+            <h2 class="font-sans font-extrabold text-2xl sm:text-4xl text-ink dark:text-white mt-2 tracking-tight">
+                Diritti, regole e tutela del lavoro
+            </h2>
+            <p class="mt-3 text-base sm:text-lg text-[#4a5364] dark:text-[#b0b8c5] max-w-3xl">
+                L’innovazione tecnologica non avviene nel vuoto: la Costituzione italiana e l’Agenda 2030 dell’ONU stabiliscono che il progresso deve sempre rispettare la dignità umana.
+            </p>
+
+            <!-- Costituzione Italiana -->
+            <h3 class="font-sans font-bold text-lg text-ink dark:text-white mt-8 mb-4">Nella Costituzione italiana</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline border-t-4 border-t-ocean dark:border-t-ocean-light rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="font-sans font-extrabold text-sm text-ocean dark:text-ocean-light">Articolo 4</span>
+                        <p class="mt-2 text-sm sm:text-base text-[#3f4859] dark:text-[#cfd5df]">
+                            La Repubblica riconosce a tutti i cittadini il diritto al lavoro e promuove le condizioni che rendano effettivo questo diritto.
+                        </p>
+                    </div>
+                    <p class="mt-4 pt-3 border-t border-[#ece8df] dark:border-darkline font-sans text-xs italic text-[#5b6475] dark:text-[#9aa3b3]">
+                        Domanda aperta: come garantire piena occupazione mentre l’automazione cresce?
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline border-t-4 border-t-ocean dark:border-t-ocean-light rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="font-sans font-extrabold text-sm text-ocean dark:text-ocean-light">Articolo 35</span>
+                        <p class="mt-2 text-sm sm:text-base text-[#3f4859] dark:text-[#cfd5df]">
+                            La Repubblica tutela il lavoro in tutte le sue forme ed applicazioni. Cura la formazione e l’elevazione professionale dei lavoratori.
+                        </p>
+                    </div>
+                    <p class="mt-4 pt-3 border-t border-[#ece8df] dark:border-darkline font-sans text-xs italic text-[#5b6475] dark:text-[#9aa3b3]">
+                        La formazione continua è un diritto costituzionale per non lasciare indietro nessuno.
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline border-t-4 border-t-ocean dark:border-t-ocean-light rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="font-sans font-extrabold text-sm text-ocean dark:text-ocean-light">Articolo 41</span>
+                        <p class="mt-2 text-sm sm:text-base text-[#3f4859] dark:text-[#cfd5df]">
+                            L’iniziativa economica privata è libera, ma non può svolgersi in contrasto con l’utilità sociale o in modo da recare danno alla salute, all’ambiente, alla sicurezza, alla libertà, alla dignità umana.
+                        </p>
+                    </div>
+                    <p class="mt-4 pt-3 border-t border-[#ece8df] dark:border-darkline font-sans text-xs italic text-[#5b6475] dark:text-[#9aa3b3]">
+                        L’innovazione aziendale deve bilanciare profitto e responsabilità sociale.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Agenda 2030 -->
+            <h3 class="font-sans font-bold text-lg text-ink dark:text-white mt-10 mb-4">Nell’Agenda 2030 dell’ONU</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm">
+                    <span class="font-sans font-extrabold text-xs uppercase tracking-wider text-terracotta dark:text-terracotta-light">Obiettivo 8</span>
+                    <h4 class="font-sans font-bold text-base text-ink dark:text-white mt-1">Lavoro dignitoso e crescita economica</h4>
+                    <p class="mt-2 text-sm text-[#5b6475] dark:text-[#9aa3b3]">Promuovere una crescita inclusiva che crei occupazione di qualità e sicura per tutti.</p>
+                </div>
+                <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm">
+                    <span class="font-sans font-extrabold text-xs uppercase tracking-wider text-terracotta dark:text-terracotta-light">Obiettivo 9</span>
+                    <h4 class="font-sans font-bold text-base text-ink dark:text-white mt-1">Imprese, innovazione e infrastrutture</h4>
+                    <p class="mt-2 text-sm text-[#5b6475] dark:text-[#9aa3b3]">Sostenere la ricerca scientifica, la digitalizzazione e un’industrializzazione sostenibile.</p>
+                </div>
+                <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm">
+                    <span class="font-sans font-extrabold text-xs uppercase tracking-wider text-terracotta dark:text-terracotta-light">Obiettivo 10</span>
+                    <h4 class="font-sans font-bold text-base text-ink dark:text-white mt-1">Ridurre le disuguaglianze</h4>
+                    <p class="mt-2 text-sm text-[#5b6475] dark:text-[#9aa3b3]">Evitare che il divario digitale concentri i benefici delle nuove tecnologie in poche mani.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 07: Quiz interattivo e Glossario -->
+        <section id="quiz-section" class="py-14 border-t border-[#e2ded4] dark:border-darkline">
+            <div class="font-sans font-bold text-xs uppercase tracking-widest text-terracotta dark:text-terracotta-light">07 — Verifica e ripasso</div>
+            <h2 class="font-sans font-extrabold text-2xl sm:text-4xl text-ink dark:text-white mt-2 tracking-tight">
+                Mettiti alla prova
+            </h2>
+            <p class="mt-2 text-base text-[#5b6475] dark:text-[#9aa3b3]">
+                5 domande rapide sui dati del report WEF 2025, sulle competenze richieste e sulle regole del lavoro.
+            </p>
+
+            <!-- Interactive Quiz Box -->
+            <div class="mt-6 bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center justify-between font-sans text-xs font-bold text-[#5b6475] dark:text-[#9aa3b3] mb-4">
+                    <span id="quizProgress">Domanda 1 di 5</span>
+                    <span id="quizScoreBadge" class="px-2.5 py-1 rounded-full bg-paper dark:bg-darkbg border border-[#e2ded4] dark:border-darkline">Punteggio: 0</span>
+                </div>
+                <div id="quizContainer"></div>
+                <div id="quizFeedback" class="mt-4 font-sans text-sm font-medium min-h-[1.5rem]"></div>
+            </div>
+
+            <!-- Glossario -->
+            <h3 class="font-sans font-bold text-xl text-ink dark:text-white mt-12 mb-5">Glossario essenziale</h3>
+            <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-xl p-4">
+                    <dt class="font-sans font-bold text-sm text-terracotta dark:text-terracotta-light">Cobot</dt>
+                    <dd class="mt-1 text-sm text-[#5b6475] dark:text-[#9aa3b3]">Robot collaborativo progettato per lavorare in sicurezza a fianco delle persone senza barriere fisiche.</dd>
+                </div>
+                <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-xl p-4">
+                    <dt class="font-sans font-bold text-sm text-terracotta dark:text-terracotta-light">Prompt Engineering</dt>
+                    <dd class="mt-1 text-sm text-[#5b6475] dark:text-[#9aa3b3]">Capacità di formulare istruzioni chiare e strutturate per ottenere risultati accurati da un modello di IA.</dd>
+                </div>
+                <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-xl p-4">
+                    <dt class="font-sans font-bold text-sm text-terracotta dark:text-terracotta-light">Competenza di dominio</dt>
+                    <dd class="mt-1 text-sm text-[#5b6475] dark:text-[#9aa3b3]">Conoscenza approfondita di un settore specifico (es. medicina, finanza, agricoltura) applicata agli strumenti digitali.</dd>
+                </div>
+                <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-xl p-4">
+                    <dt class="font-sans font-bold text-sm text-terracotta dark:text-terracotta-light">ESG (Environmental, Social, Governance)</dt>
+                    <dd class="mt-1 text-sm text-[#5b6475] dark:text-[#9aa3b3]">Criteri che misurano l’impatto ambientale, sociale e la buona gestione di un’impresa.</dd>
+                </div>
+                <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-xl p-4">
+                    <dt class="font-sans font-bold text-sm text-terracotta dark:text-terracotta-light">AI Act europeo</dt>
+                    <dd class="mt-1 text-sm text-[#5b6475] dark:text-[#9aa3b3]">Regolamento dell’Unione Europea che stabilisce regole di sicurezza, trasparenza ed etica per l’uso dell’IA.</dd>
+                </div>
+                <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-xl p-4">
+                    <dt class="font-sans font-bold text-sm text-terracotta dark:text-terracotta-light">Divario digitale (Digital Divide)</dt>
+                    <dd class="mt-1 text-sm text-[#5b6475] dark:text-[#9aa3b3]">Disuguaglianza tra chi possiede accesso e competenze per usare le nuove tecnologie e chi ne resta escluso.</dd>
                 </div>
             </dl>
         </section>
-        <footer>Sito realizzato a partire dalla presentazione «La robotica e il suo impatto sul mondo del lavoro».
+
+        <!-- Footer -->
+        <footer class="py-10 border-t border-[#e2ded4] dark:border-darkline font-sans text-xs sm:text-sm text-[#5b6475] dark:text-[#9aa3b3] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <p>Guida didattica di Educazione Civica e Orientamento — Fonti: <em>World Economic Forum (Future of Jobs Report 2025)</em>, Costituzione Italiana, Agenda 2030 ONU.</p>
+            <a href="#" class="font-semibold text-terracotta dark:text-terracotta-light hover:underline shrink-0">Torna all’inizio ↑</a>
         </footer>
-    </div>
+
+    </main>
+
     <script>
-        var Q = [{q: "Quale articolo della Costituzione riconosce il diritto al lavoro?", o: ["Art. 4", "Art. 41", "Art. 12"], a: 0, e: "L’articolo 4 riconosce a tutti il diritto al lavoro."},
-        {q: "Che cosa significa la «D» di Dangerous?", o: ["Lavori noiosi", "Lavori pericolosi, dove il robot sostituisce l’uomo", "Lavori digitali"], a: 1, e: "I robot vanno dove per l’uomo è troppo rischioso."},
-        {q: "Quale di questi compiti resta soprattutto alle persone?", o: ["Avvitare pezzi tutti uguali", "Relazione, ascolto e decisioni complesse", "Smistare pacchi"], a: 1, e: "Creatività, relazione e responsabilità sono ancora umane."}];
-        var i = 0, pt = 0, box = document.getElementById("quiz"), fb = document.getElementById("fb");
-        function show() {
-            box.innerHTML = ""; fb.textContent = "";
-            if (i >= Q.length) {box.innerHTML = "<h3>Hai totalizzato " + pt + " su " + Q.length + ".</h3>"; var b = document.createElement("button"); b.textContent = "Ricomincia"; b.onclick = function () {i = 0; pt = 0; show()}; box.appendChild(b); return }
-            var x = Q[i], h = document.createElement("h3"); h.textContent = (i + 1) + ". " + x.q; box.appendChild(h);
-            x.o.forEach(function (t, k) {
-                var b = document.createElement("button"); b.textContent = t; b.onclick = function () {
-                    var all = box.querySelectorAll("button"); all.forEach(function (z) {z.disabled = true});
-                    all[x.a].className = "ok"; if (k === x.a) {pt++} else {b.className = "no"}
-                    fb.textContent = x.e + " "; var n = document.createElement("button"); n.textContent = "Avanti"; n.style.marginTop = "12px"; n.onclick = function () {i++; show()}; box.appendChild(n)
-                }; box.appendChild(b)
-            })
-        }
-        show();
+        // 1. Theme Toggle Logic (Light / Dark)
+        (function () {
+            const root = document.documentElement;
+            const toggleBtn = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+            const themeLabel = document.getElementById('themeLabel');
+
+            function applyTheme(isDark) {
+                if (isDark) {
+                    root.classList.add('dark');
+                    themeIcon.textContent = '☀️';
+                    themeLabel.textContent = 'Chiaro';
+                } else {
+                    root.classList.remove('dark');
+                    themeIcon.textContent = '🌙';
+                    themeLabel.textContent = 'Scuro';
+                }
+            }
+
+            // Detect system preference initially
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            let isDark = prefersDark;
+            applyTheme(isDark);
+
+            toggleBtn.addEventListener('click', function () {
+                isDark = !isDark;
+                applyTheme(isDark);
+            });
+        })();
+
+        // 2. Interactive Filter Tabs for Growing / New Careers
+        (function () {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const sectorCards = document.querySelectorAll('.sector-card');
+
+            filterBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const selected = btn.getAttribute('data-filter');
+
+                    // Update active button styles
+                    filterBtns.forEach(function (b) {
+                        b.classList.remove('bg-ocean', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-white', 'dark:bg-darksurf', 'text-ink', 'dark:text-[#d1d6e0]', 'border', 'border-[#e2ded4]', 'dark:border-darkline');
+                    });
+                    btn.classList.remove('bg-white', 'dark:bg-darksurf', 'text-ink', 'dark:text-[#d1d6e0]', 'border', 'border-[#e2ded4]', 'dark:border-darkline');
+                    btn.classList.add('bg-ocean', 'text-white', 'shadow-sm');
+
+                    // Filter cards
+                    sectorCards.forEach(function (card) {
+                        const sector = card.getAttribute('data-sector');
+                        if (selected === 'all' || sector === selected) {
+                            card.style.display = '';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        })();
+
+        // 3. Interactive Quiz Logic
+        (function () {
+            const questions = [
+                {
+                    q: "Secondo il Future of Jobs Report 2025 del World Economic Forum, qual è il saldo occupazionale previsto entro il 2030?",
+                    options: [
+                        "Circa +78 milioni di posti (170 milioni nuovi contro 92 milioni eliminati)",
+                        "Un calo netto di 100 milioni di posti in tutto il mondo",
+                        "Nessun cambiamento significativo nelle competenze richieste"
+                    ],
+                    answer: 0,
+                    explanation: "Il report prevede 170 milioni di nuovi ruoli e 92 milioni di posti eliminati entro il 2030, con un saldo positivo di circa +78 milioni."
+                },
+                {
+                    q: "Come si sta trasformando il lavoro dello sviluppatore software o del radiologo con l'arrivo dell'IA?",
+                    options: [
+                        "L'IA sostituisce completamente la figura umana in ogni decisione",
+                        "L'IA automatizza le parti ripetitive (bozze di codice o segnalazione anomalie), mentre il professionista verifica, progetta e decide",
+                        "Non cambia nulla rispetto a vent'anni fa"
+                    ],
+                    answer: 1,
+                    explanation: "La maggior parte dei mestieri si trasforma: l'IA accelera l'analisi o la scrittura di base, ma responsabilità, architettura e diagnosi restano umane."
+                },
+                {
+                    q: "Quale tra queste è considerata la competenza trasversale più importante per non restare indietro?",
+                    options: [
+                        "Saper usare un solo programma specifico per tutta la vita",
+                        "La curiosità e l'apprendimento continuo, perché le singole competenze tecniche scadono",
+                        "L'inserimento manuale rapido di dati su fogli cartacei"
+                    ],
+                    answer: 1,
+                    explanation: "Poiché il 39% delle competenze cambierà entro il 2030, la capacità di continuare a imparare è la risorsa più preziosa."
+                },
+                {
+                    q: "Qual è la situazione dei lavori manuali e tecnici qualificati (es. elettricisti, idraulici, tecnici HVAC) in Italia?",
+                    options: [
+                        "Sono destinati a sparire entro due anni",
+                        "Sono difficili da automatizzare e c'è una forte carenza di personale qualificato",
+                        "Non richiedono alcuna formazione tecnica"
+                    ],
+                    answer: 1,
+                    explanation: "I mestieri tecnici e manuali qualificati richiedono adattabilità fisica e sono molto ricercati dalle aziende italiane."
+                },
+                {
+                    q: "Quale articolo della Costituzione italiana stabilisce che la Repubblica cura la formazione e l'elevazione professionale dei lavoratori?",
+                    options: [
+                        "Articolo 35",
+                        "Articolo 12",
+                        "Articolo 9"
+                    ],
+                    answer: 0,
+                    explanation: "L'Art. 35 tutela il lavoro in tutte le sue forme e impegna la Repubblica nella formazione professionale dei lavoratori."
+                }
+            ];
+
+            let currentIndex = 0;
+            let score = 0;
+
+            const container = document.getElementById('quizContainer');
+            const feedback = document.getElementById('quizFeedback');
+            const progressEl = document.getElementById('quizProgress');
+            const scoreBadge = document.getElementById('quizScoreBadge');
+
+            function renderQuestion() {
+                container.innerHTML = '';
+                feedback.textContent = '';
+                feedback.className = 'mt-4 font-sans text-sm font-medium min-h-[1.5rem]';
+
+                if (currentIndex >= questions.length) {
+                    progressEl.textContent = 'Quiz completato';
+                    const resultWrap = document.createElement('div');
+                    resultWrap.className = 'text-center py-4';
+
+                    const title = document.createElement('h3');
+                    title.className = 'font-sans font-extrabold text-2xl text-ink dark:text-white';
+                    title.textContent = `Hai totalizzato ${score} su ${questions.length}!`;
+
+                    const msg = document.createElement('p');
+                    msg.className = 'mt-2 text-base text-[#5b6475] dark:text-[#9aa3b3]';
+                    msg.textContent = score >= 4
+                        ? 'Ottimo risultato! Hai colto i punti chiave del cambiamento del lavoro e delle competenze future.'
+                        : 'Buon inizio! Puoi rileggere le sezioni sopra e riprovare per fissare tutti i concetti.';
+
+                    const restartBtn = document.createElement('button');
+                    restartBtn.type = 'button';
+                    restartBtn.textContent = 'Ricomincia il quiz';
+                    restartBtn.className = 'mt-6 font-sans font-bold text-sm px-6 py-3 rounded-xl bg-terracotta text-white hover:opacity-90 transition-opacity cursor-pointer shadow-sm';
+                    restartBtn.addEventListener('click', function () {
+                        currentIndex = 0;
+                        score = 0;
+                        scoreBadge.textContent = 'Punteggio: 0';
+                        renderQuestion();
+                    });
+
+                    resultWrap.appendChild(title);
+                    resultWrap.appendChild(msg);
+                    resultWrap.appendChild(restartBtn);
+                    container.appendChild(resultWrap);
+                    return;
+                }
+
+                const item = questions[currentIndex];
+                progressEl.textContent = `Domanda ${currentIndex + 1} di ${questions.length}`;
+
+                const qTitle = document.createElement('h3');
+                qTitle.className = 'font-sans font-bold text-lg sm:text-xl text-ink dark:text-white mb-4';
+                qTitle.textContent = item.q;
+                container.appendChild(qTitle);
+
+                const list = document.createElement('div');
+                list.className = 'space-y-2.5';
+
+                item.options.forEach(function (optText, idx) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.textContent = optText;
+                    btn.className = 'w-full text-left font-sans text-sm sm:text-base p-4 rounded-xl border border-[#e2ded4] dark:border-darkline bg-paper/70 dark:bg-darkbg text-ink dark:text-[#eceae4] hover:border-ocean dark:hover:border-ocean-light transition-all cursor-pointer';
+
+                    btn.addEventListener('click', function () {
+                        const allBtns = list.querySelectorAll('button');
+                        allBtns.forEach(function (b) {
+                            b.disabled = true;
+                            b.classList.remove('cursor-pointer', 'hover:border-ocean', 'dark:hover:border-ocean-light');
+                        });
+
+                        // Highlight correct option
+                        allBtns[item.answer].classList.remove('bg-paper/70', 'dark:bg-darkbg', 'border-[#e2ded4]', 'dark:border-darkline');
+                        allBtns[item.answer].classList.add('bg-emerald-600', 'text-white', 'border-emerald-600', 'font-semibold');
+
+                        if (idx === item.answer) {
+                            score++;
+                            scoreBadge.textContent = `Punteggio: ${score}`;
+                            feedback.classList.add('text-emerald-700', 'dark:text-emerald-400');
+                            feedback.textContent = '✓ Risposta esatta! ' + item.explanation;
+                        } else {
+                            btn.classList.remove('bg-paper/70', 'dark:bg-darkbg', 'border-[#e2ded4]', 'dark:border-darkline');
+                            btn.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
+                            feedback.classList.add('text-rose-700', 'dark:text-rose-400');
+                            feedback.textContent = '✗ Non esattamente. ' + item.explanation;
+                        }
+
+                        const nextBtn = document.createElement('button');
+                        nextBtn.type = 'button';
+                        nextBtn.textContent = currentIndex < questions.length - 1 ? 'Prossima domanda →' : 'Vedi il risultato finale';
+                        nextBtn.className = 'mt-5 font-sans font-bold text-sm px-5 py-2.5 rounded-xl bg-ocean text-white hover:opacity-90 transition-opacity cursor-pointer shadow-sm';
+                        nextBtn.addEventListener('click', function () {
+                            currentIndex++;
+                            renderQuestion();
+                        });
+                        container.appendChild(nextBtn);
+                    });
+
+                    list.appendChild(btn);
+                });
+
+                container.appendChild(list);
+            }
+
+            renderQuestion();
+        })();
     </script>
 </body>
 
