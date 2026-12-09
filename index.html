@@ -9,50 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'Helvetica Neue', 'Arial', 'sans-serif'],
-                        serif: ['Lora', 'Georgia', 'Times New Roman', 'serif'],
-                    },
-                    colors: {
-                        paper: '#f7f5f0',
-                        ink: '#1a202c',
-                        terracotta: {
-                            DEFAULT: '#d9531e',
-                            light: '#ff7a45',
-                            soft: '#fdf0ea'
-                        },
-                        ocean: {
-                            DEFAULT: '#1f5f8b',
-                            light: '#6cb4e4',
-                            soft: '#eef6fb'
-                        },
-                        darkbg: '#11151d',
-                        darksurf: '#19202c',
-                        darkline: '#2a3344'
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 76px;
-        }
-        /* Custom scrollbar for horizontal nav on mobile */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-    </style>
+        <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
 </head>
 
 <body class="bg-paper text-ink dark:bg-darkbg dark:text-[#eceae4] font-serif antialiased transition-colors duration-300 selection:bg-terracotta selection:text-white">
@@ -71,7 +29,9 @@
                 <a href="#nuovi-lavori" class="hover:text-terracotta dark:hover:text-terracotta-light whitespace-nowrap transition-colors">Nuovi mestieri</a>
                 <a href="#competenze" class="hover:text-terracotta dark:hover:text-terracotta-light whitespace-nowrap transition-colors">Competenze</a>
                 <a href="#pratica" class="hover:text-terracotta dark:hover:text-terracotta-light whitespace-nowrap transition-colors">In pratica</a>
-                <a href="#diritti" class="hover:text-terracotta dark:hover:text-terracotta-light whitespace-nowrap transition-colors">Diritti</a>
+                <a href="#galleria" class="hover:text-terracotta dark:hover:text-terracotta-light whitespace-nowrap transition-colors">Galleria</a>
+                
+<a href="#diritti" class="hover:text-terracotta dark:hover:text-terracotta-light whitespace-nowrap transition-colors">Diritti</a>
                 <a href="#quiz-section" class="hover:text-terracotta dark:hover:text-terracotta-light whitespace-nowrap transition-colors">Quiz</a>
             </div>
 
@@ -100,7 +60,8 @@
                 Robotica, intelligenza artificiale e transizione ecologica stanno ridisegnando fabbriche, uffici e professioni. Una guida chiara basata sui dati del <em>Future of Jobs Report 2025</em> (World Economic Forum) e sui principi della nostra Costituzione.
             </p>
 
-            <!-- 3 KPI Cards -->
+            <div class="mt-10 grid grid-cols-2 md:grid-cols-4 auto-rows-[10rem] md:auto-rows-fr md:grid-rows-2 md:h-[420px] gap-3"><figure class="fig rounded-2xl col-span-2 row-span-2"><img class="web-img" src="https://loremflickr.com/900/700/robot?lock=1" alt="Braccio robotico in un ambiente industriale" width="900" height="700" loading="lazy" decoding="async"><figcaption>Robotica e automazione</figcaption></figure><figure class="fig rounded-2xl "><img class="web-img" src="https://loremflickr.com/500/400/artificialintelligence?lock=2" alt="Concetto di intelligenza artificiale" width="500" height="400" loading="lazy" decoding="async"><figcaption>Intelligenza artificiale</figcaption></figure><figure class="fig rounded-2xl "><img class="web-img" src="https://loremflickr.com/500/400/solarpanel?lock=3" alt="Pannelli solari" width="500" height="400" loading="lazy" decoding="async"><figcaption>Transizione verde</figcaption></figure><figure class="fig rounded-2xl col-span-2"><img class="web-img" src="https://loremflickr.com/900/400/teamwork?lock=4" alt="Persone che collaborano in ufficio" width="900" height="400" loading="lazy" decoding="async"><figcaption>Lavorare insieme</figcaption></figure></div>
+<!-- 3 KPI Cards -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12">
                 <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm relative overflow-hidden">
                     <div class="absolute top-0 left-0 w-full h-1 bg-terracotta dark:bg-terracotta-light"></div>
@@ -141,7 +102,8 @@
                 Le cifre del <strong>Future of Jobs Report 2025</strong> del World Economic Forum mostrano un mercato del lavoro in rapido movimento. L’automazione non riguarda più soltanto i robot fisici in fabbrica, ma anche gli algoritmi di intelligenza artificiale negli uffici.
             </p>
 
-            <!-- Robotica & Cobot card -->
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4"><figure class="fig rounded-2xl h-52"><img class="web-img" src="https://loremflickr.com/800/500/robot?lock=11" alt="Robot industriale" width="800" height="500" loading="lazy" decoding="async"><figcaption>Robot industriali</figcaption></figure><figure class="fig rounded-2xl h-52"><img class="web-img" src="https://loremflickr.com/800/500/factory?lock=12" alt="Fabbrica automatizzata" width="800" height="500" loading="lazy" decoding="async"><figcaption>Fabbriche intelligenti</figcaption></figure><figure class="fig rounded-2xl h-52"><img class="web-img" src="https://loremflickr.com/800/500/computer?lock=13" alt="Computer e codice" width="800" height="500" loading="lazy" decoding="async"><figcaption>Algoritmi negli uffici</figcaption></figure></div>
+<!-- Robotica & Cobot card -->
             <div class="mt-8 bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 sm:p-8 shadow-sm">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-[#ece8df] dark:border-darkline">
                     <div>
@@ -195,7 +157,8 @@
                 Nella maggior parte delle professioni l’intelligenza artificiale e la robotica non sostituiscono la persona, ma automatizzano le parti ripetitive lasciando all’essere umano progettazione, verifica, empatia e decisione finale.
             </p>
 
-            <!-- Responsive Table / Cards -->
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4"><figure class="fig rounded-2xl h-56 sm:h-64"><img class="web-img" src="https://loremflickr.com/900/600/office?lock=21" alt="Persone al lavoro in ufficio" width="900" height="600" loading="lazy" decoding="async"><figcaption>Il professionista guida la tecnologia</figcaption></figure><figure class="fig rounded-2xl h-56 sm:h-64"><img class="web-img" src="https://loremflickr.com/900/600/doctor?lock=22" alt="Medico al lavoro" width="900" height="600" loading="lazy" decoding="async"><figcaption>Diagnosi: l’IA supporta, il medico decide</figcaption></figure></div>
+<!-- Responsive Table / Cards -->
             <div class="mt-8 bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl shadow-sm overflow-hidden">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
@@ -371,6 +334,7 @@
                 <div id="sectorGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
                     <!-- 1. Tecnologia e dati -->
                     <article data-sector="tech" class="sector-card bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm border-t-4 border-t-ocean dark:border-t-ocean-light">
+<figure class="fig rounded-t-xl -mx-6 -mt-6 mb-5 h-40"><img class="web-img" src="https://loremflickr.com/800/400/programming?lock=31" alt="Programmatore al computer" width="800" height="400" loading="lazy" decoding="async"></figure>
                         <div class="flex items-center justify-between gap-2">
                             <span class="font-sans text-xs font-extrabold uppercase tracking-wider text-ocean dark:text-ocean-light">Ambito 01</span>
                             <span class="text-xl" aria-hidden="true">💻</span>
@@ -388,6 +352,7 @@
 
                     <!-- 2. Transizione verde ed energia -->
                     <article data-sector="green" class="sector-card bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm border-t-4 border-t-emerald-600 dark:border-t-emerald-400">
+<figure class="fig rounded-t-xl -mx-6 -mt-6 mb-5 h-40"><img class="web-img" src="https://loremflickr.com/800/400/solarpanel?lock=32" alt="Installazione di pannelli solari" width="800" height="400" loading="lazy" decoding="async"></figure>
                         <div class="flex items-center justify-between gap-2">
                             <span class="font-sans text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Ambito 02</span>
                             <span class="text-xl" aria-hidden="true">🌱</span>
@@ -403,6 +368,7 @@
 
                     <!-- 3. Sanità e cura -->
                     <article data-sector="health" class="sector-card bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm border-t-4 border-t-rose-600 dark:border-t-rose-400">
+<figure class="fig rounded-t-xl -mx-6 -mt-6 mb-5 h-40"><img class="web-img" src="https://loremflickr.com/800/400/nurse?lock=33" alt="Personale sanitario" width="800" height="400" loading="lazy" decoding="async"></figure>
                         <div class="flex items-center justify-between gap-2">
                             <span class="font-sans text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-400">Ambito 03</span>
                             <span class="text-xl" aria-hidden="true">🩺</span>
@@ -418,6 +384,7 @@
 
                     <!-- 4. Lavori manuali e tecnici qualificati -->
                     <article data-sector="trades" class="sector-card bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm border-t-4 border-t-amber-600 dark:border-t-amber-400">
+<figure class="fig rounded-t-xl -mx-6 -mt-6 mb-5 h-40"><img class="web-img" src="https://loremflickr.com/800/400/electrician?lock=34" alt="Elettricista al lavoro" width="800" height="400" loading="lazy" decoding="async"></figure>
                         <div class="flex items-center justify-between gap-2">
                             <span class="font-sans text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400">Ambito 04</span>
                             <span class="text-xl" aria-hidden="true">🔧</span>
@@ -434,6 +401,7 @@
 
                     <!-- 5. Professioni nuove o emergenti -->
                     <article data-sector="emerging" class="sector-card md:col-span-2 bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm border-t-4 border-t-purple-600 dark:border-t-purple-400">
+<figure class="fig rounded-t-xl -mx-6 -mt-6 mb-5 h-40"><img class="web-img" src="https://loremflickr.com/800/400/virtualreality?lock=35" alt="Persona con visore di realtà virtuale" width="800" height="400" loading="lazy" decoding="async"></figure>
                         <div class="flex items-center justify-between gap-2">
                             <span class="font-sans text-xs font-extrabold uppercase tracking-wider text-purple-700 dark:text-purple-400">Ambito 05</span>
                             <span class="text-xl" aria-hidden="true">✨</span>
@@ -472,7 +440,8 @@
                 Per affrontare un mercato in continuo aggiornamento serve un doppio binario: solide basi tecnologiche unite alle qualità umane che le macchine non possono replicare.
             </p>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4"><figure class="fig rounded-2xl h-44"><img class="web-img" src="https://loremflickr.com/800/500/students?lock=41" alt="Studenti che studiano insieme" width="800" height="500" loading="lazy" decoding="async"><figcaption>Studiare tutta la vita</figcaption></figure><figure class="fig rounded-2xl h-44"><img class="web-img" src="https://loremflickr.com/800/500/meeting?lock=42" alt="Riunione di lavoro" width="800" height="500" loading="lazy" decoding="async"><figcaption>Comunicare e collaborare</figcaption></figure><figure class="fig rounded-2xl h-44"><img class="web-img" src="https://loremflickr.com/800/500/workshop?lock=43" alt="Laboratorio pratico" width="800" height="500" loading="lazy" decoding="async"><figcaption>Imparare facendo</figcaption></figure></div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
                 <!-- Colonna 1: 5 Competenze tecniche -->
                 <div>
                     <div class="flex items-center gap-3 mb-5">
@@ -604,7 +573,8 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
                 <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm">
-                    <span class="font-sans font-extrabold text-xs text-ocean dark:text-ocean-light uppercase tracking-wider">Passo 01</span>
+                    <figure class="fig rounded-t-2xl -mx-6 -mt-6 mb-5 h-36"><img class="web-img" src="https://loremflickr.com/700/350/study?lock=51" alt="Studio e formazione" width="700" height="350" loading="lazy" decoding="async"></figure>
+<span class="font-sans font-extrabold text-xs text-ocean dark:text-ocean-light uppercase tracking-wider">Passo 01</span>
                     <h3 class="font-sans font-bold text-lg text-ink dark:text-white mt-1">Impara a imparare</h3>
                     <p class="mt-2 text-sm text-[#5b6475] dark:text-[#9aa3b3] leading-relaxed">
                         Affianca allo studio scolastico corsi brevi mirati, certificazioni riconosciute, progetti personali e repository pubblici su <strong>GitHub</strong>.
@@ -612,7 +582,8 @@
                 </div>
 
                 <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm">
-                    <span class="font-sans font-extrabold text-xs text-ocean dark:text-ocean-light uppercase tracking-wider">Passo 02</span>
+                    <figure class="fig rounded-t-2xl -mx-6 -mt-6 mb-5 h-36"><img class="web-img" src="https://loremflickr.com/700/350/laptop?lock=52" alt="Portfolio digitale" width="700" height="350" loading="lazy" decoding="async"></figure>
+<span class="font-sans font-extrabold text-xs text-ocean dark:text-ocean-light uppercase tracking-wider">Passo 02</span>
                     <h3 class="font-sans font-bold text-lg text-ink dark:text-white mt-1">Costruisci un portfolio</h3>
                     <p class="mt-2 text-sm text-[#5b6475] dark:text-[#9aa3b3] leading-relaxed">
                         Documenta e mostra ciò che sai fare con esempi reali: nel mondo del lavoro digitale la dimostrazione pratica conta spesso più del solo titolo.
@@ -620,7 +591,8 @@
                 </div>
 
                 <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm">
-                    <span class="font-sans font-extrabold text-xs text-terracotta dark:text-terracotta-light uppercase tracking-wider">Passo 03</span>
+                    <figure class="fig rounded-t-2xl -mx-6 -mt-6 mb-5 h-36"><img class="web-img" src="https://loremflickr.com/700/350/technology?lock=53" alt="Strumenti di intelligenza artificiale" width="700" height="350" loading="lazy" decoding="async"></figure>
+<span class="font-sans font-extrabold text-xs text-terracotta dark:text-terracotta-light uppercase tracking-wider">Passo 03</span>
                     <h3 class="font-sans font-bold text-lg text-ink dark:text-white mt-1">Usa l’IA come strumento</h3>
                     <p class="mt-2 text-sm text-[#5b6475] dark:text-[#9aa3b3] leading-relaxed">
                         Chi sa lavorare bene con l’IA sostituisce chi la ignora, molto più dell’IA stessa. Impara a usarla per accelerare, senza delegarle il pensiero.
@@ -628,7 +600,8 @@
                 </div>
 
                 <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm">
-                    <span class="font-sans font-extrabold text-xs text-ocean dark:text-ocean-light uppercase tracking-wider">Passo 04</span>
+                    <figure class="fig rounded-t-2xl -mx-6 -mt-6 mb-5 h-36"><img class="web-img" src="https://loremflickr.com/700/350/brainstorming?lock=54" alt="Competenze combinate" width="700" height="350" loading="lazy" decoding="async"></figure>
+<span class="font-sans font-extrabold text-xs text-ocean dark:text-ocean-light uppercase tracking-wider">Passo 04</span>
                     <h3 class="font-sans font-bold text-lg text-ink dark:text-white mt-1">Combina competenze</h3>
                     <p class="mt-2 text-sm text-[#5b6475] dark:text-[#9aa3b3] leading-relaxed">
                         I profili ibridi sono i più ricercati: unisci tecnica e comunicazione, oppure competenze digitali e conoscenza di un settore specifico.
@@ -636,7 +609,8 @@
                 </div>
 
                 <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm">
-                    <span class="font-sans font-extrabold text-xs text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">Passo 05</span>
+                    <figure class="fig rounded-t-2xl -mx-6 -mt-6 mb-5 h-36"><img class="web-img" src="https://loremflickr.com/700/350/mechanic?lock=55" alt="Mestiere tecnico" width="700" height="350" loading="lazy" decoding="async"></figure>
+<span class="font-sans font-extrabold text-xs text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">Passo 05</span>
                     <h3 class="font-sans font-bold text-lg text-ink dark:text-white mt-1">Non scartare i mestieri tecnici</h3>
                     <p class="mt-2 text-sm text-[#5b6475] dark:text-[#9aa3b3] leading-relaxed">
                         Le professioni tecniche e manuali qualificate offrono stipendi in crescita, alta stabilità e pochissima concorrenza rispetto ad altri settori.
@@ -644,7 +618,8 @@
                 </div>
 
                 <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm">
-                    <span class="font-sans font-extrabold text-xs text-ocean dark:text-ocean-light uppercase tracking-wider">Passo 06</span>
+                    <figure class="fig rounded-t-2xl -mx-6 -mt-6 mb-5 h-36"><img class="web-img" src="https://loremflickr.com/700/350/apprentice?lock=56" alt="Esperienza sul campo" width="700" height="350" loading="lazy" decoding="async"></figure>
+<span class="font-sans font-extrabold text-xs text-ocean dark:text-ocean-light uppercase tracking-wider">Passo 06</span>
                     <h3 class="font-sans font-bold text-lg text-ink dark:text-white mt-1">Fai esperienza sul campo</h3>
                     <p class="mt-2 text-sm text-[#5b6475] dark:text-[#9aa3b3] leading-relaxed">
                         Sfrutta stage, percorsi PCTO, alternanza e progetti reali per capire come funzionano davvero le organizzazioni e creare contatti.
@@ -653,7 +628,25 @@
             </div>
         </section>
 
-        <!-- Section 06: Diritti, regole e tutela del lavoro -->
+        <!-- Galleria -->
+        <section id="galleria" class="py-14 border-t border-[#e2ded4] dark:border-darkline">
+            <div class="font-sans font-bold text-xs uppercase tracking-widest text-terracotta dark:text-terracotta-light">Galleria — Il lavoro in immagini</div>
+            <h2 class="font-sans font-extrabold text-2xl sm:text-4xl text-ink dark:text-white mt-2 tracking-tight">Il lavoro che cambia, visto da vicino</h2>
+            <p class="mt-3 text-base sm:text-lg text-[#4a5364] dark:text-[#b0b8c5] max-w-3xl">Fabbriche, ospedali, cantieri, aule e data center: clicca su un’immagine per ingrandirla.</p>
+            <div class="gallery mt-8">
+<button type="button" class="gallery-item" aria-label="Ingrandisci: Robot e persone"><img class="web-img" src="https://loremflickr.com/800/600/robot?lock=61" alt="Robot al lavoro" width="800" height="600" loading="lazy" decoding="async"><span class="cap">Robot e persone</span></button>
+<button type="button" class="gallery-item" aria-label="Ingrandisci: Droni e agricoltura di precisione"><img class="web-img" src="https://loremflickr.com/600/800/drone?lock=62" alt="Drone in volo" width="600" height="800" loading="lazy" decoding="async"><span class="cap">Droni e agricoltura di precisione</span></button>
+<button type="button" class="gallery-item" aria-label="Ingrandisci: Energie rinnovabili"><img class="web-img" src="https://loremflickr.com/800/560/windturbine?lock=63" alt="Pale eoliche" width="800" height="560" loading="lazy" decoding="async"><span class="cap">Energie rinnovabili</span></button>
+<button type="button" class="gallery-item" aria-label="Ingrandisci: Sanità digitale"><img class="web-img" src="https://loremflickr.com/600/760/hospital?lock=64" alt="Ospedale" width="600" height="760" loading="lazy" decoding="async"><span class="cap">Sanità digitale</span></button>
+<button type="button" class="gallery-item" aria-label="Ingrandisci: Mestieri tecnici"><img class="web-img" src="https://loremflickr.com/800/600/welding?lock=65" alt="Saldatore" width="800" height="600" loading="lazy" decoding="async"><span class="cap">Mestieri tecnici</span></button>
+<button type="button" class="gallery-item" aria-label="Ingrandisci: Scuola e formazione"><img class="web-img" src="https://loremflickr.com/800/520/classroom?lock=66" alt="Aula scolastica" width="800" height="520" loading="lazy" decoding="async"><span class="cap">Scuola e formazione</span></button>
+<button type="button" class="gallery-item" aria-label="Ingrandisci: Dati e cloud"><img class="web-img" src="https://loremflickr.com/600/800/server?lock=67" alt="Server in un data center" width="600" height="800" loading="lazy" decoding="async"><span class="cap">Dati e cloud</span></button>
+<button type="button" class="gallery-item" aria-label="Ingrandisci: Programmare il futuro"><img class="web-img" src="https://loremflickr.com/800/600/coding?lock=68" alt="Codice sullo schermo" width="800" height="600" loading="lazy" decoding="async"><span class="cap">Programmare il futuro</span></button>
+<button type="button" class="gallery-item" aria-label="Ingrandisci: Mobilità elettrica"><img class="web-img" src="https://loremflickr.com/800/560/electricvehicle?lock=69" alt="Auto elettrica in ricarica" width="800" height="560" loading="lazy" decoding="async"><span class="cap">Mobilità elettrica</span></button>
+            </div>
+        </section>
+
+<!-- Section 06: Diritti, regole e tutela del lavoro -->
         <section id="diritti" class="py-14 border-t border-[#e2ded4] dark:border-darkline">
             <div class="font-sans font-bold text-xs uppercase tracking-widest text-terracotta dark:text-terracotta-light">06 — Educazione civica</div>
             <h2 class="font-sans font-extrabold text-2xl sm:text-4xl text-ink dark:text-white mt-2 tracking-tight">
@@ -663,7 +656,8 @@
                 L’innovazione tecnologica non avviene nel vuoto: la Costituzione italiana e l’Agenda 2030 dell’ONU stabiliscono che il progresso deve sempre rispettare la dignità umana.
             </p>
 
-            <!-- Costituzione Italiana -->
+            <div class="mt-8"><figure class="fig rounded-2xl h-56 sm:h-64"><img class="web-img" src="https://loremflickr.com/1200/500/rome?lock=71" alt="Roma, panorama della città" width="1200" height="500" loading="lazy" decoding="async"><figcaption>Art. 1: l’Italia è una Repubblica democratica, fondata sul lavoro</figcaption></figure></div>
+<!-- Costituzione Italiana -->
             <h3 class="font-sans font-bold text-lg text-ink dark:text-white mt-8 mb-4">Nella Costituzione italiana</h3>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                 <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline border-t-4 border-t-ocean dark:border-t-ocean-light rounded-2xl p-6 shadow-sm flex flex-col justify-between">
@@ -703,7 +697,8 @@
                 </div>
             </div>
 
-            <!-- Agenda 2030 -->
+            <div class="mt-10"><figure class="fig rounded-2xl h-48 sm:h-56"><img class="web-img" src="https://loremflickr.com/1200/450/sustainablecity?lock=72" alt="Città sostenibile" width="1200" height="450" loading="lazy" decoding="async"><figcaption>Agenda 2030: crescita, innovazione e inclusione</figcaption></figure></div>
+<!-- Agenda 2030 -->
             <h3 class="font-sans font-bold text-lg text-ink dark:text-white mt-10 mb-4">Nell’Agenda 2030 dell’ONU</h3>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                 <div class="bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 shadow-sm">
@@ -734,7 +729,8 @@
                 5 domande rapide sui dati del report WEF 2025, sulle competenze richieste e sulle regole del lavoro.
             </p>
 
-            <!-- Interactive Quiz Box -->
+            <div class="mt-6"><figure class="fig rounded-2xl h-40"><img class="web-img" src="https://loremflickr.com/1200/350/exam?lock=81" alt="Studente che fa un test" width="1200" height="350" loading="lazy" decoding="async"><figcaption>Pronto a metterti alla prova?</figcaption></figure></div>
+<!-- Interactive Quiz Box -->
             <div class="mt-6 bg-white dark:bg-darksurf border border-[#e2ded4] dark:border-darkline rounded-2xl p-6 sm:p-8 shadow-sm">
                 <div class="flex items-center justify-between font-sans text-xs font-bold text-[#5b6475] dark:text-[#9aa3b3] mb-4">
                     <span id="quizProgress">Domanda 1 di 5</span>
@@ -775,235 +771,74 @@
         </section>
 
         <!-- Footer -->
-        <footer class="py-10 border-t border-[#e2ded4] dark:border-darkline font-sans text-xs sm:text-sm text-[#5b6475] dark:text-[#9aa3b3] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <p>Guida didattica di Educazione Civica e Orientamento — Fonti: <em>World Economic Forum (Future of Jobs Report 2025)</em>, Costituzione Italiana, Agenda 2030 ONU.</p>
-            <a href="#" class="font-semibold text-terracotta dark:text-terracotta-light hover:underline shrink-0">Torna all’inizio ↑</a>
-        </footer>
 
     </main>
 
-    <script>
-        // 1. Theme Toggle Logic (Light / Dark)
-        (function () {
-            const root = document.documentElement;
-            const toggleBtn = document.getElementById('themeToggle');
-            const themeIcon = document.getElementById('themeIcon');
-            const themeLabel = document.getElementById('themeLabel');
+    <!-- Footer -->
+    <footer class="mt-10 bg-[#0f1319] text-[#b9c0cc] font-sans">
+        <div class="border-b border-white/10 bg-gradient-to-r from-terracotta/90 to-ocean/90">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div>
+                    <h2 class="text-white font-extrabold text-xl sm:text-2xl tracking-tight">Il futuro del lavoro si costruisce oggi.</h2>
+                    <p class="mt-1 text-sm text-white/85">Metti alla prova ciò che hai imparato con il quiz finale.</p>
+                </div>
+                <a href="#quiz-section" class="shrink-0 px-6 py-3 rounded-xl bg-white text-ink font-bold text-sm hover:bg-paper transition-colors shadow-sm">Vai al quiz →</a>
+            </div>
+        </div>
 
-            function applyTheme(isDark) {
-                if (isDark) {
-                    root.classList.add('dark');
-                    themeIcon.textContent = '☀️';
-                    themeLabel.textContent = 'Chiaro';
-                } else {
-                    root.classList.remove('dark');
-                    themeIcon.textContent = '🌙';
-                    themeLabel.textContent = 'Scuro';
-                }
-            }
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div>
+                <a href="#" class="flex items-center gap-2 font-extrabold text-lg text-white">
+                    <span class="w-2.5 h-2.5 rounded-full bg-terracotta-light"></span>Lavoro &amp; Futuro
+                </a>
+                <p class="mt-3 text-sm leading-relaxed">Guida didattica di Educazione Civica e Orientamento su mestieri, competenze e diritti nell’era di robotica e intelligenza artificiale.</p>
+            </div>
 
-            // Detect system preference initially
-            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-            let isDark = prefersDark;
-            applyTheme(isDark);
+            <nav aria-label="Esplora il sito">
+                <h3 class="text-white font-bold text-sm uppercase tracking-wider">Esplora</h3>
+                <ul class="mt-4 space-y-2.5 text-sm">
+                    <li><a class="hover:text-white transition-colors" href="#quadro">Il quadro 2030</a></li>
+                    <li><a class="hover:text-white transition-colors" href="#trasformazioni">Cosa cambia</a></li>
+                    <li><a class="hover:text-white transition-colors" href="#nuovi-lavori">Nuovi mestieri</a></li>
+                    <li><a class="hover:text-white transition-colors" href="#competenze">Competenze</a></li>
+                    <li><a class="hover:text-white transition-colors" href="#galleria">Galleria</a></li>
+                    <li><a class="hover:text-white transition-colors" href="#diritti">Diritti</a></li>
+                </ul>
+            </nav>
 
-            toggleBtn.addEventListener('click', function () {
-                isDark = !isDark;
-                applyTheme(isDark);
-            });
-        })();
+            <div>
+                <h3 class="text-white font-bold text-sm uppercase tracking-wider">Fonti</h3>
+                <ul class="mt-4 space-y-2.5 text-sm">
+                    <li><a class="hover:text-white transition-colors" href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank" rel="noopener noreferrer">Future of Jobs Report 2025 ↗</a></li>
+                    <li><a class="hover:text-white transition-colors" href="https://www.senato.it/istituzione/la-costituzione" target="_blank" rel="noopener noreferrer">Costituzione Italiana ↗</a></li>
+                    <li><a class="hover:text-white transition-colors" href="https://unric.org/it/agenda-2030/" target="_blank" rel="noopener noreferrer">Agenda 2030 ONU ↗</a></li>
+                    <li><a class="hover:text-white transition-colors" href="https://digital-strategy.ec.europa.eu/it/policies/regulatory-framework-ai" target="_blank" rel="noopener noreferrer">AI Act europeo ↗</a></li>
+                </ul>
+            </div>
 
-        // 2. Interactive Filter Tabs for Growing / New Careers
-        (function () {
-            const filterBtns = document.querySelectorAll('.filter-btn');
-            const sectorCards = document.querySelectorAll('.sector-card');
+            <div>
+                <h3 class="text-white font-bold text-sm uppercase tracking-wider">Parole chiave</h3>
+                <div class="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
+                    <span class="px-3 py-1.5 rounded-full bg-white/10">Intelligenza artificiale</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white/10">Cobot</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white/10">Soft skills</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white/10">Transizione verde</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white/10">Art. 4 · 35 · 41</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white/10">PCTO</span>
+                </div>
+            </div>
+        </div>
 
-            filterBtns.forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    const selected = btn.getAttribute('data-filter');
+        <div class="border-t border-white/10">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+                <p>© <span id="footerYear">2026</span> Lavoro &amp; Futuro — materiale didattico. Immagini da <a class="underline hover:text-white" href="https://www.flickr.com" target="_blank" rel="noopener noreferrer">Flickr</a> tramite LoremFlickr (licenze Creative Commons).</p>
+                <a href="#" class="font-semibold text-terracotta-light hover:text-white transition-colors">Torna all’inizio ↑</a>
+            </div>
+        </div>
+    </footer>
 
-                    // Update active button styles
-                    filterBtns.forEach(function (b) {
-                        b.classList.remove('bg-ocean', 'text-white', 'shadow-sm');
-                        b.classList.add('bg-white', 'dark:bg-darksurf', 'text-ink', 'dark:text-[#d1d6e0]', 'border', 'border-[#e2ded4]', 'dark:border-darkline');
-                    });
-                    btn.classList.remove('bg-white', 'dark:bg-darksurf', 'text-ink', 'dark:text-[#d1d6e0]', 'border', 'border-[#e2ded4]', 'dark:border-darkline');
-                    btn.classList.add('bg-ocean', 'text-white', 'shadow-sm');
 
-                    // Filter cards
-                    sectorCards.forEach(function (card) {
-                        const sector = card.getAttribute('data-sector');
-                        if (selected === 'all' || sector === selected) {
-                            card.style.display = '';
-                        } else {
-                            card.style.display = 'none';
-                        }
-                    });
-                });
-            });
-        })();
 
-        // 3. Interactive Quiz Logic
-        (function () {
-            const questions = [
-                {
-                    q: "Secondo il Future of Jobs Report 2025 del World Economic Forum, qual è il saldo occupazionale previsto entro il 2030?",
-                    options: [
-                        "Circa +78 milioni di posti (170 milioni nuovi contro 92 milioni eliminati)",
-                        "Un calo netto di 100 milioni di posti in tutto il mondo",
-                        "Nessun cambiamento significativo nelle competenze richieste"
-                    ],
-                    answer: 0,
-                    explanation: "Il report prevede 170 milioni di nuovi ruoli e 92 milioni di posti eliminati entro il 2030, con un saldo positivo di circa +78 milioni."
-                },
-                {
-                    q: "Come si sta trasformando il lavoro dello sviluppatore software o del radiologo con l'arrivo dell'IA?",
-                    options: [
-                        "L'IA sostituisce completamente la figura umana in ogni decisione",
-                        "L'IA automatizza le parti ripetitive (bozze di codice o segnalazione anomalie), mentre il professionista verifica, progetta e decide",
-                        "Non cambia nulla rispetto a vent'anni fa"
-                    ],
-                    answer: 1,
-                    explanation: "La maggior parte dei mestieri si trasforma: l'IA accelera l'analisi o la scrittura di base, ma responsabilità, architettura e diagnosi restano umane."
-                },
-                {
-                    q: "Quale tra queste è considerata la competenza trasversale più importante per non restare indietro?",
-                    options: [
-                        "Saper usare un solo programma specifico per tutta la vita",
-                        "La curiosità e l'apprendimento continuo, perché le singole competenze tecniche scadono",
-                        "L'inserimento manuale rapido di dati su fogli cartacei"
-                    ],
-                    answer: 1,
-                    explanation: "Poiché il 39% delle competenze cambierà entro il 2030, la capacità di continuare a imparare è la risorsa più preziosa."
-                },
-                {
-                    q: "Qual è la situazione dei lavori manuali e tecnici qualificati (es. elettricisti, idraulici, tecnici HVAC) in Italia?",
-                    options: [
-                        "Sono destinati a sparire entro due anni",
-                        "Sono difficili da automatizzare e c'è una forte carenza di personale qualificato",
-                        "Non richiedono alcuna formazione tecnica"
-                    ],
-                    answer: 1,
-                    explanation: "I mestieri tecnici e manuali qualificati richiedono adattabilità fisica e sono molto ricercati dalle aziende italiane."
-                },
-                {
-                    q: "Quale articolo della Costituzione italiana stabilisce che la Repubblica cura la formazione e l'elevazione professionale dei lavoratori?",
-                    options: [
-                        "Articolo 35",
-                        "Articolo 12",
-                        "Articolo 9"
-                    ],
-                    answer: 0,
-                    explanation: "L'Art. 35 tutela il lavoro in tutte le sue forme e impegna la Repubblica nella formazione professionale dei lavoratori."
-                }
-            ];
-
-            let currentIndex = 0;
-            let score = 0;
-
-            const container = document.getElementById('quizContainer');
-            const feedback = document.getElementById('quizFeedback');
-            const progressEl = document.getElementById('quizProgress');
-            const scoreBadge = document.getElementById('quizScoreBadge');
-
-            function renderQuestion() {
-                container.innerHTML = '';
-                feedback.textContent = '';
-                feedback.className = 'mt-4 font-sans text-sm font-medium min-h-[1.5rem]';
-
-                if (currentIndex >= questions.length) {
-                    progressEl.textContent = 'Quiz completato';
-                    const resultWrap = document.createElement('div');
-                    resultWrap.className = 'text-center py-4';
-
-                    const title = document.createElement('h3');
-                    title.className = 'font-sans font-extrabold text-2xl text-ink dark:text-white';
-                    title.textContent = `Hai totalizzato ${score} su ${questions.length}!`;
-
-                    const msg = document.createElement('p');
-                    msg.className = 'mt-2 text-base text-[#5b6475] dark:text-[#9aa3b3]';
-                    msg.textContent = score >= 4
-                        ? 'Ottimo risultato! Hai colto i punti chiave del cambiamento del lavoro e delle competenze future.'
-                        : 'Buon inizio! Puoi rileggere le sezioni sopra e riprovare per fissare tutti i concetti.';
-
-                    const restartBtn = document.createElement('button');
-                    restartBtn.type = 'button';
-                    restartBtn.textContent = 'Ricomincia il quiz';
-                    restartBtn.className = 'mt-6 font-sans font-bold text-sm px-6 py-3 rounded-xl bg-terracotta text-white hover:opacity-90 transition-opacity cursor-pointer shadow-sm';
-                    restartBtn.addEventListener('click', function () {
-                        currentIndex = 0;
-                        score = 0;
-                        scoreBadge.textContent = 'Punteggio: 0';
-                        renderQuestion();
-                    });
-
-                    resultWrap.appendChild(title);
-                    resultWrap.appendChild(msg);
-                    resultWrap.appendChild(restartBtn);
-                    container.appendChild(resultWrap);
-                    return;
-                }
-
-                const item = questions[currentIndex];
-                progressEl.textContent = `Domanda ${currentIndex + 1} di ${questions.length}`;
-
-                const qTitle = document.createElement('h3');
-                qTitle.className = 'font-sans font-bold text-lg sm:text-xl text-ink dark:text-white mb-4';
-                qTitle.textContent = item.q;
-                container.appendChild(qTitle);
-
-                const list = document.createElement('div');
-                list.className = 'space-y-2.5';
-
-                item.options.forEach(function (optText, idx) {
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.textContent = optText;
-                    btn.className = 'w-full text-left font-sans text-sm sm:text-base p-4 rounded-xl border border-[#e2ded4] dark:border-darkline bg-paper/70 dark:bg-darkbg text-ink dark:text-[#eceae4] hover:border-ocean dark:hover:border-ocean-light transition-all cursor-pointer';
-
-                    btn.addEventListener('click', function () {
-                        const allBtns = list.querySelectorAll('button');
-                        allBtns.forEach(function (b) {
-                            b.disabled = true;
-                            b.classList.remove('cursor-pointer', 'hover:border-ocean', 'dark:hover:border-ocean-light');
-                        });
-
-                        // Highlight correct option
-                        allBtns[item.answer].classList.remove('bg-paper/70', 'dark:bg-darkbg', 'border-[#e2ded4]', 'dark:border-darkline');
-                        allBtns[item.answer].classList.add('bg-emerald-600', 'text-white', 'border-emerald-600', 'font-semibold');
-
-                        if (idx === item.answer) {
-                            score++;
-                            scoreBadge.textContent = `Punteggio: ${score}`;
-                            feedback.classList.add('text-emerald-700', 'dark:text-emerald-400');
-                            feedback.textContent = '✓ Risposta esatta! ' + item.explanation;
-                        } else {
-                            btn.classList.remove('bg-paper/70', 'dark:bg-darkbg', 'border-[#e2ded4]', 'dark:border-darkline');
-                            btn.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
-                            feedback.classList.add('text-rose-700', 'dark:text-rose-400');
-                            feedback.textContent = '✗ Non esattamente. ' + item.explanation;
-                        }
-
-                        const nextBtn = document.createElement('button');
-                        nextBtn.type = 'button';
-                        nextBtn.textContent = currentIndex < questions.length - 1 ? 'Prossima domanda →' : 'Vedi il risultato finale';
-                        nextBtn.className = 'mt-5 font-sans font-bold text-sm px-5 py-2.5 rounded-xl bg-ocean text-white hover:opacity-90 transition-opacity cursor-pointer shadow-sm';
-                        nextBtn.addEventListener('click', function () {
-                            currentIndex++;
-                            renderQuestion();
-                        });
-                        container.appendChild(nextBtn);
-                    });
-
-                    list.appendChild(btn);
-                });
-
-                container.appendChild(list);
-            }
-
-            renderQuestion();
-        })();
-    </script>
-</body>
+    </body>
 
 </html>
